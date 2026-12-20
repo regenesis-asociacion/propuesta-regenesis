@@ -13,7 +13,7 @@ El proyecto está desarrollado con:
 - **Astro** — Framework principal para el desarrollo del sitio.
 - **TypeScript** — Tipado y mayor seguridad durante el desarrollo.
 - **Tailwind CSS v4** — Estilos y diseño responsive.
-- **Pages CMS** — Panel para administrar las actividades, los textos de Inicio, Quiénes somos e Información, el pie de página, los datos de pago y los datos de contacto sin tocar código.
+- **Pages CMS** — Panel para administrar las actividades, los textos e imágenes de las páginas, la marca (logo, colores y estilos), el pie de página, los datos de pago y los datos de contacto sin tocar código.
 - **Git / GitHub** — Control de versiones y trabajo colaborativo.
 - **npm** — Gestión de dependencias.
 
@@ -180,7 +180,7 @@ Incluye:
 - Redes sociales.
 - Formulario de contacto, con aviso de privacidad.
 
-Los datos de contacto y las redes sociales se editan desde Pages CMS (sección **Datos de contacto y redes sociales**, archivo `src/data/navegacion.json`). La marca y los enlaces de navegación se mantienen en `src/lib/nav.ts` y se cambian desde código.
+Los datos de contacto y las redes sociales se editan desde Pages CMS (sección **Datos de contacto y redes sociales**, archivo `src/data/navegacion.json`). La marca se edita en la sección **Marca** y los enlaces de navegación se mantienen en `src/lib/nav.ts` (se cambian desde código).
 
 ### Privacidad
 
@@ -217,18 +217,25 @@ Mientras los datos de transferencia sean de ejemplo, `datosDeEjemplo` debe queda
 
 ---
 
-## Administración de textos con Pages CMS
+## Administración de textos, imágenes y marca con Pages CMS
 
-Además de las actividades, los datos de pago y los datos de contacto, desde Pages CMS se editan los textos de las páginas y del pie de página. Cada sección se guarda en un archivo JSON dentro de `src/data/` y se modifica desde el menú lateral sin tocar código:
+Además de las actividades, los datos de pago y los datos de contacto, desde Pages CMS se editan los textos, las imágenes y la marca de las páginas y del pie de página. Cada sección se guarda en un archivo JSON dentro de `src/data/` y se modifica desde el menú lateral sin tocar código:
 
-| Sección en Pages CMS   | Archivo                       | Qué incluye                                                                                                                              |
-| ---------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Inicio                 | `src/data/inicio.json`        | Portada, Sobre nosotros, Qué hacemos, El cambio es posible, Próximas actividades y llamado a la acción.                                  |
-| Quiénes somos          | `src/data/quienes-somos.json` | Portada, presentación, historia, Misión y objetivos, Cómo acompañamos y llamado a la acción.                                             |
-| Información            | `src/data/informacion.json`   | Portada, ayuda inmediata, consumos problemáticos, señales de alerta, pasos para pedir ayuda, familias, materiales y llamado a la acción. |
-| Pie de página (footer) | `src/data/footer.json`        | Párrafo descriptivo de la columna derecha.                                                                                               |
+| Sección en Pages CMS                        | Archivo                       | Qué incluye                                                                                                                                                  |
+| ------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Marca                                       | `src/data/marca.json`         | Nombre, descripción para buscadores, logo, ícono de la pestaña, ícono para iPhone/iPad, imagen para redes sociales, colores y estilos (bordes y tipografía). |
+| Inicio                                      | `src/data/inicio.json`        | Portada, Sobre nosotros, Qué hacemos, El cambio es posible, Próximas actividades y llamado a la acción, con sus imágenes.                                    |
+| Quiénes somos                               | `src/data/quienes-somos.json` | Portada, presentación, historia, Misión y objetivos, Cómo acompañamos y llamado a la acción, con sus imágenes.                                               |
+| Información                                 | `src/data/informacion.json`   | Portada, ayuda inmediata, consumos problemáticos, señales de alerta, pasos para pedir ayuda, familias, materiales y llamado a la acción, con sus imágenes.   |
+| Pie de página (footer)                      | `src/data/footer.json`        | Párrafo descriptivo de la columna derecha.                                                                                                                   |
+| Actividades · Imágenes de la página         | `src/data/actividades.json`   | Imagen de portada y fondo del llamado a la acción (también se usa en el detalle de cada actividad).                                                          |
+| Donar · Imágenes de la página               | `src/data/donar.json`         | Imagen de portada y fondo del llamado a la acción.                                                                                                           |
+| Contacto · Imágenes de la página            | `src/data/contacto.json`      | Imagen de portada y fondo del llamado a la acción.                                                                                                           |
+| Privacidad · Imagen del llamado a la acción | `src/data/privacidad.json`    | Imagen de fondo del llamado a la acción.                                                                                                                     |
 
-Quedan en código: imágenes, íconos y colores (en los menús de selección se elige entre las opciones existentes), marca, menú de navegación, botones generales, destinos de los enlaces y textos alternativos de accesibilidad. Los datos de contacto, las redes sociales y las donaciones siguen en sus propias secciones del CMS.
+Las imágenes de las secciones se suben desde Pages CMS a `src/assets/secciones/` (biblioteca **Imágenes de las secciones**). Los archivos de marca (logo, íconos e imagen para redes) se guardan en `public/marca/` (biblioteca **Archivos de la marca**). Los colores se cargan en formato hexadecimal (por ejemplo `#1b3b6f`); los bordes y la tipografía se eligen de las opciones disponibles. El nombre y la descripción de la marca se usan en títulos, metadatos y datos para buscadores.
+
+Quedan en código: íconos de tarjetas, menú de navegación, botones generales, destinos de los enlaces y los textos de las páginas Actividades, Donar, Contacto y Privacidad (solo sus imágenes y fondos son editables). Los datos de contacto, las redes sociales y las donaciones siguen en sus propias secciones del CMS.
 
 En **Información**, la sección de materiales se habilita sola cuando el PDF indicado en `archivo` existe dentro de `public/materiales/`. En los textos de ayuda y consulta, el número 141 se convierte automáticamente en un enlace telefónico.
 

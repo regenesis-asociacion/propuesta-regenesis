@@ -46,3 +46,42 @@ export function placeholderStyle(src: ImageMetadata, width = 24): Promise<string
   placeholderCache.set(key, placeholder);
   return placeholder;
 }
+
+const imagenesSeccion = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/secciones/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+
+const imagenesPorArchivo = new Map<string, ImageMetadata>();
+
+for (const [ruta, modulo] of Object.entries(imagenesSeccion)) {
+  imagenesPorArchivo.set(ruta.replace(/^.*\/secciones\//, ""), modulo.default);
+}
+
+const nombreArchivoImagen = (ruta: string) => {
+  const limpia = ruta.trim().replace(/\\/g, "/");
+  const marcador = "secciones/";
+  const indice = limpia.lastIndexOf(marcador);
+
+  return indice >= 0 ? limpia.slice(indice + marcador.length) : limpia.replace(/^\.?\//, "");
+};
+
+/**
+ * Resuelve una imagen cargada desde Pages CMS en `src/assets/secciones`.
+ *
+ * El valor guardado en los JSON es relativo al archivo de datos (por ejemplo
+ * `../assets/secciones/campamento.jpg`). Si el campo está vacío se usa la imagen
+ * de respaldo; si apunta a un archivo inexistente, el build falla para avisar.
+ */
+export function imagenSeccion(ruta: string | undefined | null, respaldo: string): ImageMetadata {
+  const clave = nombreArchivoImagen(ruta?.trim() ? ruta : respaldo);
+  const imagen = imagenesPorArchivo.get(clave);
+
+  if (!imagen) {
+    throw new Error(
+      `No se encontró la imagen "${ruta ?? respaldo}". Debe existir dentro de src/assets/secciones.`,
+    );
+  }
+
+  return imagen;
+}

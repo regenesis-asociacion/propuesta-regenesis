@@ -1,5 +1,6 @@
 import type { IconName } from "../types/icons";
 import navData from "../data/navegacion.json";
+import { marca } from "./marca";
 
 export interface NavLink {
   label: string;
@@ -28,12 +29,12 @@ export interface NavData {
 }
 
 /**
- * La marca y los enlaces de navegación se mantienen en código para que la
- * estructura del sitio no dependa del CMS. El JSON administra únicamente los
- * datos de contacto y las redes sociales.
+ * El nombre de la marca se edita desde Pages CMS (`marca.json`). Los enlaces de
+ * navegación se mantienen en código para que la estructura del sitio no dependa
+ * del CMS. El JSON de navegación administra el contacto y las redes sociales.
  */
 const brand: NavData["brand"] = {
-  name: "Regénesis",
+  name: marca.nombre,
 };
 
 const links: NavLink[] = [

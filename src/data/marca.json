@@ -1,0 +1,21 @@
+{
+  "nombre": "Regénesis",
+  "descripcion": "Regénesis es una asociación civil de Rosario que acompaña a personas que atraviesan situaciones de consumo problemático y a sus familias.",
+  "logo": "/marca/reg-logo.png",
+  "logoAlt": "Logo Regénesis",
+  "favicon": "/marca/favicon.png",
+  "appleTouchIcon": "/marca/apple-touch-icon.png",
+  "ogImage": "/marca/og-image.jpg",
+  "ogImageAlt": "Comunidad de Regénesis en un encuentro",
+  "colores": {
+    "principal": "#1b3b6f",
+    "oscuro": "#21295c",
+    "masOscuro": "#181f4a",
+    "claro": "#9eb3c2",
+    "acento": "#fb923c"
+  },
+  "estilo": {
+    "bordes": "redondeados",
+    "tipografia": "sistema"
+  }
+}

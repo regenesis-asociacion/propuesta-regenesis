@@ -8,7 +8,18 @@ import SectionHeading from "../components/SectionHeading.astro";
 import { donacion, donacionEstado } from "../lib/donacion";
 import { whatsappUrl } from "../lib/contacto";
 import { acciones, type Accion } from "../lib/acciones";
-import donarImage from "../assets/actividades/acompanamiento.jpg";
+import { imagenSeccion } from "../lib/images";
+import { marca } from "../lib/marca";
+import datosPagina from "../data/donar.json";
+
+const donarImage = imagenSeccion(
+  datosPagina.portada.imagen,
+  "../assets/secciones/acompanamiento.jpg",
+);
+const ctaImagen = imagenSeccion(
+  datosPagina.llamadoAccion.imagen,
+  "../assets/secciones/deporte-comunidad.jpg",
+);
 
 const { mercadoPago, transferencia, hayMetodo } = donacionEstado;
 
@@ -23,7 +34,7 @@ const soloTransferencia = transferencia && !mercadoPago;
 const datosDeEjemplo = donacion.datosDeEjemplo;
 
 const whatsappColaborar = whatsappUrl(
-  "Hola, quiero colaborar con Regénesis. ¿Me pueden contar cómo hacer una donación?",
+  `Hola, quiero colaborar con ${marca.nombre}. ¿Me pueden contar cómo hacer una donación?`,
 );
 
 const accionWhatsapp: Accion = {
@@ -104,15 +115,17 @@ const destinos = [
 ---
 
 <Layout
-  title="Donar | Regénesis"
-  description="Colaborá con Regénesis. Conocé cómo donar por transferencia y cómo tu aporte sostiene los talleres, encuentros y el acompañamiento."
+  title={`Donar | ${marca.nombre}`}
+  description={`Colaborá con ${marca.nombre}. Conocé cómo donar por transferencia y cómo tu aporte sostiene los talleres, encuentros y el acompañamiento.`}
   structuredData={faqStructuredData}
 >
   <PageHero
     title="Tu aporte sostiene la comunidad"
-    description="Las donaciones nos permiten sostener los talleres, los encuentros y el acompañamiento cotidiano de las personas que se acercan a Regénesis. Cada aporte, grande o pequeño, ayuda a que el proceso de recuperación sea posible."
+    description={`Las donaciones nos permiten sostener los talleres, los encuentros y el acompañamiento cotidiano de las personas que se acercan a ${marca.nombre}. Cada aporte, grande o pequeño, ayuda a que el proceso de recuperación sea posible.`}
     image={donarImage}
-    imageAlt="Personas participando de un encuentro de Regénesis"
+    imageAlt={
+      datosPagina.portada.imagenAlt || `Personas participando de un encuentro de ${marca.nombre}`
+    }
   />
 
   <section class="section bg-theme-surface">
@@ -129,7 +142,7 @@ const destinos = [
           !hayMetodo
             ? "Estamos terminando de habilitar las donaciones online. Mientras tanto, escribinos y coordinamos una transferencia u otra forma de colaborar."
             : soloTransferencia
-              ? "Podés colaborar por transferencia bancaria a la cuenta de Regénesis. Si tenés dudas, escribinos y te acompañamos."
+              ? `Podés colaborar por transferencia bancaria a la cuenta de ${marca.nombre}. Si tenés dudas, escribinos y te acompañamos.`
               : "Estas son las opciones disponibles para colaborar. Si tenés dudas, escribinos y te acompañamos."
         }
         class="mb-10"
@@ -201,7 +214,7 @@ const destinos = [
               </h3>
               <p class="mt-2 flex-1 text-theme-text-secondary">
                 {soloTransferencia
-                  ? "Estos son los datos de la cuenta de Regénesis. Podés transferir desde el home banking o la app de tu banco."
+                  ? `Estos son los datos de la cuenta de ${marca.nombre}. Podés transferir desde el home banking o la app de tu banco.`
                   : "Si preferís transferir directamente, podés hacerlo con los siguientes datos."}
               </p>
               <dl class="mt-6 space-y-4">
@@ -331,7 +344,7 @@ const destinos = [
         align="center"
         eyebrow="Transparencia"
         title="¿A dónde va tu aporte?"
-        description="Tu colaboración se destina al funcionamiento cotidiano de Regénesis y a sostener los espacios de acompañamiento."
+        description={`Tu colaboración se destina al funcionamiento cotidiano de ${marca.nombre} y a sostener los espacios de acompañamiento.`}
         class="mb-10"
       />
 
@@ -351,9 +364,9 @@ const destinos = [
         <Icon name="info" size="lg" class="mt-0.5 shrink-0 text-theme-primary" />
         <p class="text-theme-text-secondary">
           {mercadoPago && transferencia
-            ? "Podés donar online con Mercado Pago o por transferencia bancaria. Regénesis no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos."
+            ? `Podés donar online con Mercado Pago o por transferencia bancaria. ${marca.nombre} no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos.`
             : mercadoPago
-              ? "Los pagos online se procesan en Mercado Pago. Regénesis no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos."
+              ? `Los pagos online se procesan en Mercado Pago. ${marca.nombre} no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos.`
               : "Las transferencias se hacen desde el home banking o la app de tu banco. Si necesitás una constancia o querés coordinar la donación de otra forma, escribinos y lo vemos juntos."}
         </p>
       </div>
@@ -387,6 +400,7 @@ const destinos = [
         : "Mientras habilitamos las donaciones online, podés sumarte a nuestras actividades y conocer el proyecto."
     }
     primaryAction={accionFinal}
+    backgroundImage={ctaImagen}
   />
 </Layout>
 

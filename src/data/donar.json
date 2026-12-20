@@ -1,0 +1,9 @@
+{
+  "portada": {
+    "imagen": "../assets/secciones/acompanamiento.jpg",
+    "imagenAlt": "Personas participando de un encuentro de Regénesis"
+  },
+  "llamadoAccion": {
+    "imagen": "../assets/secciones/deporte-comunidad.jpg"
+  }
+}

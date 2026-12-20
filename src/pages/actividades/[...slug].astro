@@ -13,7 +13,9 @@ import { acciones } from "../../lib/acciones";
 import { whatsappUrl } from "../../lib/contacto";
 import { rutas } from "../../lib/rutas";
 import { withBase } from "../../lib/url";
-import { placeholderStyle } from "../../lib/images";
+import { imagenSeccion, placeholderStyle } from "../../lib/images";
+import { marca } from "../../lib/marca";
+import datosPagina from "../../data/actividades.json";
 import {
   MODALITY_LABELS,
   formatActivityDate,
@@ -43,6 +45,10 @@ const { Content } = await render(activity);
 
 const cover = data.cover;
 const coverPlaceholder = cover ? await placeholderStyle(cover) : "";
+const ctaImagen = imagenSeccion(
+  datosPagina.llamadoAccion.imagen,
+  "../../assets/secciones/deporte-comunidad.jpg",
+);
 const photos = getActivityPhotos(activity);
 const galleryPhotos = data.cover ? photos.filter((photo) => photo.src.src !== cover?.src) : photos;
 const dateLabel = formatActivityDate(data.date);
@@ -88,7 +94,7 @@ const eventStructuredData: Record<string, unknown> = {
       ? { "@type": "VirtualLocation", url: activityUrl }
       : {
           "@type": "Place",
-          name: data.location ?? "Regénesis",
+          name: data.location ?? marca.nombre,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Rosario",
@@ -100,7 +106,7 @@ const eventStructuredData: Record<string, unknown> = {
   url: activityUrl,
   organizer: {
     "@type": "NGO",
-    name: "Regénesis",
+    name: marca.nombre,
     url: homeUrl,
   },
 };
@@ -117,7 +123,7 @@ const breadcrumbStructuredData: Record<string, unknown> = {
 ---
 
 <Layout
-  title={`${data.title} | Actividades | Regénesis`}
+  title={`${data.title} | Actividades | ${marca.nombre}`}
   description={data.summary}
   image={coverUrl}
   imageAlt={coverUrl ? (data.coverAlt ?? data.title) : undefined}
@@ -200,7 +206,7 @@ const breadcrumbStructuredData: Record<string, unknown> = {
                 <Icon name="users" size="sm" class="text-theme-primary" />
                 Organiza
               </dt>
-              <dd class="mt-2 font-semibold text-theme-text-primary">Regénesis</dd>
+              <dd class="mt-2 font-semibold text-theme-text-primary">{marca.nombre}</dd>
             </div>
           </dl>
 
@@ -277,6 +283,7 @@ const breadcrumbStructuredData: Record<string, unknown> = {
         : "Conocé las próximas propuestas y las actividades que ya realizamos en comunidad."
     }
     secondaryAction={acciones.todasActividades}
+    backgroundImage={ctaImagen}
   />
 
   <div class="bg-theme-surface">

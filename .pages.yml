@@ -7,6 +7,22 @@ media:
     extensions: [jpg, jpeg, png, webp, avif]
     rename: safe
 
+  - name: secciones
+    label: Imágenes de las secciones
+    input: src/assets/secciones
+    output: ../assets/secciones
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+
+  - name: marca
+    label: Archivos de la marca
+    input: public/marca
+    output: /marca
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+
 content:
   - name: actividades
     label: Actividades
@@ -144,6 +160,130 @@ content:
           media: false
         description: Texto que se muestra en la página de detalle. Las fotos se cargan en los campos de imagen, no dentro del texto.
 
+  - name: marca
+    label: Marca
+    type: file
+    path: src/data/marca.json
+    format: json
+    fields:
+      - name: nombre
+        label: Nombre de la marca
+        type: string
+        required: true
+        description: Aparece en el encabezado, el pie de página, los títulos de las pestañas y los datos para buscadores.
+
+      - name: descripcion
+        label: Descripción para buscadores
+        type: text
+        description: Texto que usan los buscadores cuando una página no define su propia descripción.
+
+      - name: logo
+        label: Logo
+        type: image
+        options:
+          media: marca
+          categories: [image]
+          rename: safe
+        description: Se muestra en el encabezado. Conviene un PNG con fondo transparente o blanco.
+
+      - name: logoAlt
+        label: Descripción del logo
+        type: string
+        description: Texto alternativo para lectores de pantalla.
+
+      - name: favicon
+        label: Ícono de la pestaña
+        type: image
+        options:
+          media: marca
+          categories: [image]
+          rename: safe
+        description: "Ícono que se ve en la pestaña del navegador. Cuadrado, por ejemplo de 32 × 32 px."
+
+      - name: appleTouchIcon
+        label: Ícono para iPhone y iPad
+        type: image
+        options:
+          media: marca
+          categories: [image]
+          rename: safe
+        description: "Se usa al guardar el sitio en la pantalla de inicio. Cuadrado de 180 × 180 px."
+
+      - name: ogImage
+        label: Imagen para redes sociales
+        type: image
+        options:
+          media: marca
+          categories: [image]
+          rename: safe
+        description: "Imagen que se muestra al compartir el sitio en redes. Medida recomendada: 1200 × 630 px."
+
+      - name: ogImageAlt
+        label: Descripción de la imagen para redes
+        type: string
+
+      - name: colores
+        label: Colores
+        type: object
+        fields:
+          - name: principal
+            label: Color principal
+            type: string
+            required: true
+            pattern: "^#[0-9a-fA-F]{6}$"
+            description: "Color de textos destacados, enlaces, botones y secciones de color. Formato hexadecimal, por ejemplo #1b3b6f."
+          - name: oscuro
+            label: Color oscuro
+            type: string
+            required: true
+            pattern: "^#[0-9a-fA-F]{6}$"
+            description: "Se usa en el hover de botones y como segundo tono. Por ejemplo #21295c."
+          - name: masOscuro
+            label: Color más oscuro
+            type: string
+            required: true
+            pattern: "^#[0-9a-fA-F]{6}$"
+            description: "Se usa en el fondo del pie de página y las secciones más oscuras. Por ejemplo #181f4a."
+          - name: claro
+            label: Color claro
+            type: string
+            required: true
+            pattern: "^#[0-9a-fA-F]{6}$"
+            description: "Se usa en acentos y fondos suaves. Por ejemplo #9eb3c2."
+          - name: acento
+            label: Color de acento
+            type: string
+            required: true
+            pattern: "^#[0-9a-fA-F]{6}$"
+            description: "Se usa en detalles puntuales, como la tarjeta de 'Qué conviene evitar'. Por ejemplo #fb923c."
+
+      - name: estilo
+        label: Estilos
+        type: object
+        fields:
+          - name: bordes
+            label: Bordes
+            type: select
+            options:
+              values:
+                - name: redondeados
+                  label: Redondeados (actual)
+                - name: suaves
+                  label: Suaves
+                - name: rectos
+                  label: Rectos
+            description: Define las esquinas de botones y tarjetas.
+          - name: tipografia
+            label: Tipografía
+            type: select
+            options:
+              values:
+                - name: sistema
+                  label: Sistema (actual)
+                - name: serif
+                  label: Serif (Georgia)
+            description: Familia de letras del sitio. Usa fuentes ya instaladas en cada dispositivo, sin descargas.
+
   - name: donacion
     label: Donaciones
     type: file
@@ -250,7 +390,19 @@ content:
             label: Subtítulo
             type: string
             required: true
-            description: Texto que aparece debajo de "REGÉNESIS" en la portada.
+            description: Texto que aparece debajo del nombre de la marca en la portada.
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que ocupa el fondo de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen de fondo
+            type: string
+            description: Texto alternativo para accesibilidad.
 
       - name: sobreNosotros
         label: Sobre nosotros
@@ -264,6 +416,18 @@ content:
             label: Título
             type: string
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el texto de la sección.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
           - name: parrafos
             label: Párrafos
             type: text
@@ -303,18 +467,16 @@ content:
                 required: true
               - name: imagen
                 label: Imagen
-                type: select
-                required: true
-                default: acompanamiento
+                type: image
                 options:
-                  values:
-                    - name: acompanamiento
-                      label: Acompañamiento (comunidad)
-                    - name: escucha
-                      label: Escucha y charla
-                    - name: comunidad
-                      label: Taller de oficios
+                  media: secciones
+                  categories: [image]
+                  rename: safe
                 description: Foto que acompaña la tarjeta.
+              - name: imagenAlt
+                label: Descripción de la imagen
+                type: string
+                description: "Opcional. Si se deja vacío, se usa el título de la propuesta."
               - name: destino
                 label: Enlace de la tarjeta
                 type: select
@@ -342,6 +504,18 @@ content:
             label: Subtítulo
             type: string
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto ovalada que acompaña el texto.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
           - name: parrafos
             label: Párrafos
             type: text
@@ -386,6 +560,14 @@ content:
             label: Subtítulo
             type: text
             required: true
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.
 
   - name: quienes-somos
     label: Quiénes somos
@@ -405,6 +587,18 @@ content:
             label: Descripción
             type: text
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el título y la descripción de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
 
       - name: presentacion
         label: Presentación
@@ -577,6 +771,14 @@ content:
             label: Subtítulo
             type: text
             required: true
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.
 
   - name: informacion
     label: Información
@@ -596,6 +798,18 @@ content:
             label: Descripción
             type: text
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el título y la descripción de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
 
       - name: ayudaInmediata
         label: Ayuda inmediata
@@ -683,6 +897,18 @@ content:
             label: Título
             type: string
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña esta sección.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
           - name: intro
             label: Introducción
             type: text
@@ -730,6 +956,18 @@ content:
             label: Descripción
             type: text
             required: true
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el cierre de la sección.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
           - name: ayudaTitulo
             label: Título de "Qué te puede ayudar"
             type: string
@@ -820,6 +1058,14 @@ content:
             label: Subtítulo
             type: text
             required: true
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.
 
   - name: footer
     label: Pie de página (footer)
@@ -832,3 +1078,127 @@ content:
         type: text
         required: true
         description: Texto de la columna derecha del pie de página. Los datos de contacto y las redes sociales se editan en "Datos de contacto y redes sociales".
+
+  - name: actividades-pagina
+    label: Actividades · Imágenes de la página
+    type: file
+    path: src/data/actividades.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el título y la descripción de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto. También se usa en la página de cada actividad.
+
+  - name: donar-pagina
+    label: Donar · Imágenes de la página
+    type: file
+    path: src/data/donar.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el título y la descripción de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.
+
+  - name: contacto-pagina
+    label: Contacto · Imágenes de la página
+    type: file
+    path: src/data/contacto.json
+    format: json
+    fields:
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Foto que acompaña el título y la descripción de la portada.
+          - name: imagenAlt
+            label: Descripción de la imagen
+            type: string
+            description: Texto alternativo para accesibilidad.
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.
+
+  - name: privacidad-pagina
+    label: Privacidad · Imagen del llamado a la acción
+    type: file
+    path: src/data/privacidad.json
+    format: json
+    fields:
+      - name: llamadoAccion
+        label: Llamado a la acción
+        type: object
+        fields:
+          - name: imagen
+            label: Imagen de fondo
+            type: image
+            options:
+              media: secciones
+              categories: [image]
+              rename: safe
+            description: Imagen de fondo del bloque. Se le aplica una capa oscura para que se lea el texto.

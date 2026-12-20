@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import BackToTop from "../components/BackToTop.astro";
 import "../styles/tailwind.css";
 import { nav } from "../lib/nav";
+import { marca, marcaEstilos, ogImageType } from "../lib/marca";
 import { withBase } from "../lib/url";
 
 interface Props {
@@ -31,14 +32,13 @@ const {
   imageAlt,
   imageWidth = 1200,
   imageHeight = 630,
-  imageType = "image/jpeg",
+  imageType,
   ogType = "website",
   structuredData,
 } = Astro.props;
 
-const defaultTitle = nav.brand.name;
-const defaultDescription =
-  "Regénesis es una asociación civil de Rosario que acompaña a personas que atraviesan situaciones de consumo problemático y a sus familias.";
+const defaultTitle = marca.nombre;
+const defaultDescription = marca.descripcion;
 
 const pageTitle = title ?? defaultTitle;
 const pageDescription = description ?? defaultDescription;
@@ -51,9 +51,10 @@ const canonicalPath =
     ? `${basePath}${currentPath.startsWith("/") ? currentPath : `/${currentPath}`}`
     : currentPath;
 const canonicalURL = new URL(canonicalPath, siteURL);
-const defaultOgImage = new URL(withBase("/og-image.jpg"), siteURL).href;
+const defaultOgImage = new URL(marca.ogImage, siteURL).href;
 const ogImage = image ?? defaultOgImage;
-const ogImageAlt = imageAlt ?? "Comunidad de Regénesis en un encuentro";
+const ogImageAlt = imageAlt ?? marca.ogImageAlt;
+const resolvedImageType = imageType ?? (image ? "image/jpeg" : ogImageType);
 const structuredDataList = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
@@ -63,9 +64,9 @@ const structuredDataList = structuredData
 const organization = {
   "@context": "https://schema.org",
   "@type": "NGO",
-  name: nav.brand.name,
+  name: marca.nombre,
   url: new URL(withBase("/"), siteURL).href,
-  logo: new URL(withBase("/apple-touch-icon.png"), siteURL).href,
+  logo: new URL(marca.appleTouchIcon, siteURL).href,
   image: ogImage,
   description: defaultDescription,
   email: nav.contact.email,
@@ -82,7 +83,7 @@ const organization = {
 ---
 
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" style={marcaEstilos}>
   <head>
     <!-- Metadatos obligatorios -->
     <meta charset="UTF-8" />
@@ -122,12 +123,12 @@ const organization = {
     <!-- Open Graph y redes sociales -->
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content={nav.brand.name} />
+    <meta property="og:site_name" content={marca.nombre} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content={imageType} />
+    <meta property="og:image:type" content={resolvedImageType} />
     <meta property="og:image:width" content={String(imageWidth)} />
     <meta property="og:image:height" content={String(imageHeight)} />
     <meta property="og:image:alt" content={ogImageAlt} />
@@ -138,8 +139,8 @@ const organization = {
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon.png")} />
-    <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
+    <link rel="icon" type="image/png" sizes="32x32" href={marca.favicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href={marca.appleTouchIcon} />
 
     <!-- Datos estructurados de la organización -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)}></script>

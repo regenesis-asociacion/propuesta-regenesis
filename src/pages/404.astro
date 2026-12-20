@@ -3,12 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 import Heading from "../components/Heading.astro";
 import { acciones } from "../lib/acciones";
+import { marca } from "../lib/marca";
 import { rutas } from "../lib/rutas";
 import { withBase } from "../lib/url";
 ---
 
 <Layout
-  title="Página no encontrada | Regénesis"
+  title={`Página no encontrada | ${marca.nombre}`}
   description="No pudimos encontrar la página que buscás."
   noindex
 >

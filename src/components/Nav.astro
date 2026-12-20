@@ -1,14 +1,13 @@
 ---
 // src/components/Nav.astro
-import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import Button from "./Button.astro";
 import { nav } from "../lib/nav";
+import { marca } from "../lib/marca";
 import { acciones } from "../lib/acciones";
 import { donacionEstado } from "../lib/donacion";
 import { withBase } from "../lib/url";
-import logoImage from "../assets/reg_logo.png";
 
 // La donación se promociona en el header solo cuando hay un método activo.
 const mostrarDonar = donacionEstado.hayMetodo;
@@ -36,17 +35,17 @@ const isCurrentPage = (href: string) => {
     <div class="flex w-full items-center justify-between py-4 lg:py-5">
       <!-- Logo -->
       <a href={withBase("/")} class="group relative z-10 flex shrink-0 items-center gap-4">
-        <Image
-          src={logoImage}
-          alt="Logo Regénesis"
+        <img
+          src={marca.logo.src}
+          alt={marca.logo.alt}
           class="h-10 w-auto rounded-lg bg-white object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-          width={80}
-          height={80}
+          width="80"
+          height="80"
           loading="eager"
           decoding="async"
         />
         <div class="brand whitespace-nowrap text-2xl text-theme-primary transition-transform duration-300 group-hover:scale-[1.02] lg:text-3xl">
-          {nav.brand.name}
+          {marca.nombre}
         </div>
       </a>
 

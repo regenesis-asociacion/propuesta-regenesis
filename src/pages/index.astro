@@ -8,16 +8,24 @@ import { acciones } from "../lib/acciones";
 import { whatsappUrl } from "../lib/contacto";
 import { rutas } from "../lib/rutas";
 import inicio from "../data/inicio.json";
-import imagenCentral from "../assets/actividades/campamento.jpg";
-import nombreRegenesis from "../assets/por-que-regenesis.jpg";
-import mensaje from "../assets/actividades/salida-cena.jpg";
-import ctaComunidad from "../assets/actividades/charla-grupo.jpg";
 import QueHacemosSection from "../components/QueHacemosSection.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Button from "../components/Button.astro";
 import Link from "../components/Link.astro";
-import { placeholderStyle } from "../lib/images";
+import { marca } from "../lib/marca";
+import { imagenSeccion, placeholderStyle } from "../lib/images";
+
+const imagenCentral = imagenSeccion(inicio.portada.imagen, "../assets/secciones/campamento.jpg");
+const nombreRegenesis = imagenSeccion(
+  inicio.sobreNosotros.imagen,
+  "../assets/secciones/por-que-regenesis.jpg",
+);
+const mensaje = imagenSeccion(inicio.cambioPosible.imagen, "../assets/secciones/salida-cena.jpg");
+const ctaComunidad = imagenSeccion(
+  inicio.llamadoAccion.imagen,
+  "../assets/secciones/charla-grupo.jpg",
+);
 
 const upcomingActivities = (
   await getCollection("actividades", ({ data }) => data.published !== false)
@@ -34,8 +42,8 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
 ---
 
 <Layout
-  title="Regénesis | Centro Integral en Adicciones en Rosario"
-  description="Regénesis es un centro integral en adicciones de Rosario. Acompañamos a personas que atraviesan consumos problemáticos y a sus familias con contención, tratamiento y comunidad."
+  title={`${marca.nombre} | Centro Integral en Adicciones en Rosario`}
+  description={`${marca.nombre} es un centro integral en adicciones de Rosario. Acompañamos a personas que atraviesan consumos problemáticos y a sus familias con contención, tratamiento y comunidad.`}
 >
   <!-- Portada -->
   <section
@@ -45,7 +53,7 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
     <div class="absolute inset-0 z-0">
       <Image
         src={imagenCentral}
-        alt="Personas de Regénesis en un encuentro comunitario"
+        alt={inicio.portada.imagenAlt || `Personas de ${marca.nombre} en un encuentro comunitario`}
         class="w-full h-full object-cover object-top"
         style={heroPlaceholder}
         widths={[480, 640, 960, 1200]}
@@ -61,8 +69,8 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
 
     <div class="container relative z-10 flex justify-center items-center">
       <div class="max-w-3xl text-white text-center mx-auto flex flex-col items-center justify-center">
-        <h1 class="brand text-5xl md:text-7xl leading-tight mb-2 animate-fade-in text-white">
-          REGÉNESIS
+        <h1 class="brand text-5xl md:text-7xl leading-tight mb-2 animate-fade-in text-white uppercase">
+          {marca.nombre}
         </h1>
 
         <p class="text-xl md:text-2xl mb-4 text-white/90 leading-relaxed font-light max-w-lg">
@@ -112,7 +120,10 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
             <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3] w-full">
               <Image
                 src={nombreRegenesis}
-                alt="Personas de la comunidad de Regénesis reunidas"
+                alt={
+                  inicio.sobreNosotros.imagenAlt ||
+                  `Personas de la comunidad de ${marca.nombre} reunidas`
+                }
                 class="w-full h-full object-cover object-center"
                 widths={[400, 600, 800, 1080]}
                 sizes="(min-width: 1024px) 45vw, 90vw"
@@ -156,7 +167,7 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
             <div class="aspect-[16/9] rounded-[50%] overflow-hidden shadow-2xl ring-1 ring-black/5">
               <Image
                 src={mensaje}
-                alt="Grupo de personas en comunidad"
+                alt={inicio.cambioPosible.imagenAlt || "Grupo de personas en comunidad"}
                 class="w-full h-full object-cover sepia-[0.25] saturate-[1.15] brightness-[0.98]"
                 widths={[480, 800, 1100, 1541]}
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -175,7 +186,7 @@ const [heroPlaceholder, nombrePlaceholder, mensajePlaceholder] = await Promise.a
           <div class="pt-6">
             <Link
               href={whatsappUrl(
-                "Hola, quiero hacer una consulta sobre el acompañamiento de Regénesis.",
+                `Hola, quiero hacer una consulta sobre el acompañamiento de ${marca.nombre}.`,
               )}
               iconName="arrow-right"
             >

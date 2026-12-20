@@ -3,11 +3,19 @@ import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
 import { contacto } from "../lib/contacto";
+import { imagenSeccion } from "../lib/images";
+import { marca } from "../lib/marca";
+import datosPagina from "../data/privacidad.json";
+
+const ctaImagen = imagenSeccion(
+  datosPagina.llamadoAccion.imagen,
+  "../assets/secciones/deporte-comunidad.jpg",
+);
 ---
 
 <Layout
-  title="Privacidad | Regénesis"
-  description="Cómo cuida Regénesis los datos que compartís a través del sitio y del formulario de contacto."
+  title={`Privacidad | ${marca.nombre}`}
+  description={`Cómo cuida ${marca.nombre} los datos que compartís a través del sitio y del formulario de contacto.`}
 >
   <PageHero
     title="Privacidad"
@@ -22,7 +30,7 @@ import { contacto } from "../lib/contacto";
         <h2>Quién es responsable</h2>
         <p>
           Los datos que se comparten a través de este sitio son tratados por Asociación Civil
-          Regénesis, con sede en Rosario, Santa Fe, Argentina.
+          {marca.nombre}, con sede en Rosario, Santa Fe, Argentina.
         </p>
 
         <h2>Qué datos recopilamos</h2>
@@ -79,5 +87,6 @@ import { contacto } from "../lib/contacto";
   <CallToActionSection
     heading="¿Tenés dudas sobre tus datos?"
     subheading="Escribinos y te respondemos. También podés consultarnos por el acompañamiento o por nuestras actividades."
+    backgroundImage={ctaImagen}
   />
 </Layout>
