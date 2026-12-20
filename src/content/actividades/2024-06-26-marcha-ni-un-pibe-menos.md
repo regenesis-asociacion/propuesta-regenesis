@@ -1,18 +1,13 @@
 ---
-title: "Marcha: Ni un pibe menos por la droga"
-slug: marcha-ni-un-pibe-menos
+title: "Programa de Inserción  Sociolaboral "
+slug: programa-insercion
 type: evento
 date: 2024-06-26
-location: "Plaza Montenegro al Monumento Nacional a la Bandera, Rosario"
 modality: presencial
-summary: "Participamos de la marcha junto a otras organizaciones para visibilizar la problemática de las adicciones y pedir soluciones concretas."
-cover: ../../assets/actividades/marcha.jpg
-coverAlt: "Personas con banderas de Regénesis durante una marcha en Rosario"
-gallery:
-  - ../../assets/actividades/marcha.jpg
+summary: Programa de Inserción Sociolaboral con la Coop. de trabajo RestituSion.
+cover: ../../assets/actividades/restitusion-imagen.jpeg
 published: true
 ---
+Regenesis, en articulación con la Cooperativa de Trabajo RestituSion, desarrolla un Programa de Inclusión Sociolaboral destinado a generar oportunidades de capacitación, desarrollo personal e inserción laboral. Esta iniciativa integra el acompañamiento con la formación en oficios y experiencias laborales concretas, promoviendo la autonomía, la responsabilidad, el compromiso, el trabajo en equipo y la independencia económica. La incorporación al programa se realiza de manera voluntaria y progresiva, de acuerdo con la evaluación del equipo terapéutico, respetando los tiempos, las capacidades, el perfil y las necesidades de cada participante, priorizando siempre la continuidad de su tratamiento. A través del trabajo cooperativo, buscamos reducir las barreras de acceso al empleo, fortalecer la autoestima, recuperar hábitos laborales saludables y favorecer la inclusión social desde una perspectiva de dignidad, solidaridad e igualdad de oportunidades.
 
-Como todos los 26 de junio, Día Internacional de la Lucha contra el Uso Indebido y el Tráfico Ilícito de Drogas, marchamos junto a otras organizaciones de la ciudad.
-
-La convocatoria "Ni un pibe menos por la droga" busca visibilizar el impacto de los consumos problemáticos en las personas y las familias, y exigir un abordaje urgente, humano y con soluciones concretas.
+**Creemos en el trabajo como una herramienta de transformación social, capaz de restituir oportunidades, fortalecer la autonomía y contribuir a la construcción de nuevos proyectos de vida.**
