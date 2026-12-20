@@ -9,7 +9,9 @@ import SectionHeading from "../../components/SectionHeading.astro";
 import SocialCta from "../../components/SocialCta.astro";
 import Icon from "../../components/Icon.astro";
 import { acciones } from "../../lib/acciones";
-import heroImage from "../../assets/actividades/deporte-comunidad.jpg";
+import { imagenSeccion } from "../../lib/images";
+import { marca } from "../../lib/marca";
+import datosPagina from "../../data/actividades.json";
 import {
   ACTIVITY_TYPES,
   ACTIVITY_TYPE_META,
@@ -19,6 +21,15 @@ import {
   sortUpcoming,
   todayInArgentina,
 } from "../../lib/actividades";
+
+const heroImage = imagenSeccion(
+  datosPagina.portada.imagen,
+  "../../assets/secciones/deporte-comunidad.jpg",
+);
+const ctaImagen = imagenSeccion(
+  datosPagina.llamadoAccion.imagen,
+  "../../assets/secciones/deporte-comunidad.jpg",
+);
 
 const activities = await getCollection("actividades", ({ data }) => data.published !== false);
 
@@ -52,14 +63,14 @@ const galleryPhotos = past
 ---
 
 <Layout
-  title="Actividades | Regénesis"
-  description="Talleres, charlas y eventos de Regénesis. Conocé las próximas actividades y reviví los encuentros que ya realizamos."
+  title={`Actividades | ${marca.nombre}`}
+  description={`Talleres, charlas y eventos de ${marca.nombre}. Conocé las próximas actividades y reviví los encuentros que ya realizamos.`}
 >
   <PageHero
     title="Actividades"
-    description="Espacios para aprender, compartir y encontrarnos. Conocé las próximas propuestas de Regénesis y reviví las actividades que ya forman parte de nuestra historia."
+    description={`Espacios para aprender, compartir y encontrarnos. Conocé las próximas propuestas de ${marca.nombre} y reviví las actividades que ya forman parte de nuestra historia.`}
     image={heroImage}
-    imageAlt="Personas jugando al deporte en comunidad"
+    imageAlt={datosPagina.portada.imagenAlt || "Personas jugando al deporte en comunidad"}
   />
 
   <section class="section-sm bg-theme-surface">
@@ -281,6 +292,7 @@ const galleryPhotos = past
     heading="¿Querés sumarte a una actividad?"
     subheading="Escribinos para consultar por cupos, horarios o próximas propuestas. También podés acercarte a la sede y conversar con nuestro equipo."
     secondaryAction={acciones.quienesSomos}
+    backgroundImage={ctaImagen}
   />
 </Layout>
 

@@ -10,7 +10,18 @@ import { acciones } from "../lib/acciones";
 import { contacto, redSocial, whatsappUrl } from "../lib/contacto";
 import { rutas } from "../lib/rutas";
 import { withBase } from "../lib/url";
-import heroImage from "../assets/actividades/charla-escucha.jpg";
+import { imagenSeccion } from "../lib/images";
+import { marca } from "../lib/marca";
+import datosPagina from "../data/contacto.json";
+
+const heroImage = imagenSeccion(
+  datosPagina.portada.imagen,
+  "../assets/secciones/charla-escucha.jpg",
+);
+const ctaImagen = imagenSeccion(
+  datosPagina.llamadoAccion.imagen,
+  "../assets/secciones/deporte-comunidad.jpg",
+);
 
 const instagram = redSocial("instagram");
 const facebook = redSocial("facebook");
@@ -18,14 +29,17 @@ const whatsappBaseUrl = whatsappUrl();
 ---
 
 <Layout
-  title="Contacto | Regénesis"
-  description="Comunicate con Regénesis, centro de ayuda para personas con consumos problemáticos y sus familias. Escribinos o llamanos: te escuchamos y orientamos sin juicios."
+  title={`Contacto | ${marca.nombre}`}
+  description={`Comunicate con ${marca.nombre}, centro de ayuda para personas con consumos problemáticos y sus familias. Escribinos o llamanos: te escuchamos y orientamos sin juicios.`}
 >
   <PageHero
     title="Contacto"
-    description="En Regénesis creemos que pedir ayuda es un paso importante. Ofrecemos un espacio de escucha, acompañamiento y contención para personas que atraviesan situaciones de consumo problemático y para sus familias. Escribinos, llamanos o acercate a la sede: estamos para acompañarte con respeto, empatía y sin juicios."
+    description={`En ${marca.nombre} creemos que pedir ayuda es un paso importante. Ofrecemos un espacio de escucha, acompañamiento y contención para personas que atraviesan situaciones de consumo problemático y para sus familias. Escribinos, llamanos o acercate a la sede: estamos para acompañarte con respeto, empatía y sin juicios.`}
     image={heroImage}
-    imageAlt="Personas conversando en un espacio de escucha de Regénesis"
+    imageAlt={
+      datosPagina.portada.imagenAlt ||
+      `Personas conversando en un espacio de escucha de ${marca.nombre}`
+    }
   />
 
   <section class="section bg-theme-surface" id="contacto">
@@ -89,7 +103,7 @@ const whatsappBaseUrl = whatsappUrl();
                   </span>
                   <a
                     href={whatsappUrl(
-                      "Hola, quiero hacer una consulta sobre el acompañamiento de Regénesis.",
+                      `Hola, quiero hacer una consulta sobre el acompañamiento de ${marca.nombre}.`,
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -269,10 +283,11 @@ const whatsappBaseUrl = whatsappUrl();
   </section>
 
   <CallToActionSection
-    heading="¿Querés conocer más sobre Regénesis?"
+    heading={`¿Querés conocer más sobre ${marca.nombre}?`}
     subheading="Recorré nuestra historia, nuestras actividades o la información de orientación para familias."
     primaryAction={acciones.quienesSomos}
     secondaryAction={acciones.actividades}
+    backgroundImage={ctaImagen}
   />
 </Layout>
 

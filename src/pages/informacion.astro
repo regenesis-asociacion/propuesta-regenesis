@@ -3,9 +3,6 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
-import heroInformacionImage from "../assets/actividades/charla-grupo.jpg";
-import escuchaImage from "../assets/actividades/charla-escucha.jpg";
-import tallerImage from "../assets/actividades/taller-oficios.jpg";
 import PageHero from "../components/PageHero.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
 import Icon from "../components/Icon.astro";
@@ -14,9 +11,24 @@ import Button from "../components/Button.astro";
 import Heading from "../components/Heading.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { acciones } from "../lib/acciones";
-import { placeholderStyle } from "../lib/images";
+import { imagenSeccion, placeholderStyle } from "../lib/images";
+import { marca } from "../lib/marca";
 import { withBase } from "../lib/url";
 import datos from "../data/informacion.json";
+
+const heroInformacionImage = imagenSeccion(
+  datos.portada.imagen,
+  "../assets/secciones/charla-grupo.jpg",
+);
+const escuchaImage = imagenSeccion(
+  datos.necesitasAyuda.imagen,
+  "../assets/secciones/charla-escucha.jpg",
+);
+const tallerImage = imagenSeccion(datos.familias.imagen, "../assets/secciones/taller-oficios.jpg");
+const ctaImagen = imagenSeccion(
+  datos.llamadoAccion.imagen,
+  "../assets/secciones/deporte-comunidad.jpg",
+);
 
 // El enlace se habilita solo cuando el PDF existe en public/materiales.
 // Mientras no esté, la tarjeta se muestra como "Próximamente" sin enlace roto.
@@ -45,7 +57,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
 ---
 
 <Layout
-  title="Información | Regénesis"
+  title={`Información | ${marca.nombre}`}
   description="Información, orientación y materiales sobre consumos problemáticos, para personas que necesitan ayuda y para sus familias."
 >
   <!-- Portada -->
@@ -53,7 +65,10 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
     title={datos.portada.titulo}
     description={datos.portada.descripcion}
     image={heroInformacionImage}
-    imageAlt="Grupo de personas de la comunidad de Regénesis en un encuentro"
+    imageAlt={
+      datos.portada.imagenAlt ||
+      `Grupo de personas de la comunidad de ${marca.nombre} en un encuentro`
+    }
   />
 
   <!-- Ayuda inmediata -->
@@ -140,7 +155,10 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
         <div class="w-full order-2 lg:order-1">
           <Image
             src={escuchaImage}
-            alt="Personas conversando en un espacio de escucha de Regénesis"
+            alt={
+              datos.necesitasAyuda.imagenAlt ||
+              `Personas conversando en un espacio de escucha de ${marca.nombre}`
+            }
             class="w-full object-cover rounded-2xl shadow-xl"
             style={escuchaPlaceholder}
             widths={[480, 700, 1000, 1080]}
@@ -231,7 +249,10 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
       <div class="mt-12 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
         <Image
           src={tallerImage}
-          alt="Personas trabajando en el taller de oficios de Regénesis"
+          alt={
+            datos.familias.imagenAlt ||
+            `Personas trabajando en el taller de oficios de ${marca.nombre}`
+          }
           class="w-full object-cover rounded-2xl shadow-xl"
           style={tallerPlaceholder}
           widths={[480, 800, 1100, 1600]}
@@ -325,5 +346,6 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
     heading={datos.llamadoAccion.titulo}
     subheading={datos.llamadoAccion.subtitulo}
     secondaryAction={acciones.actividades}
+    backgroundImage={ctaImagen}
   />
 </Layout>

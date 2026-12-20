@@ -1,13 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import about from "../assets/actividades/salida-cena.jpg";
 import PageHero from "../components/PageHero.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Icon from "../components/Icon.astro";
 import type { IconName } from "../types/icons";
 import { acciones } from "../lib/acciones";
+import { imagenSeccion } from "../lib/images";
+import { marca } from "../lib/marca";
 import datos from "../data/quienes-somos.json";
+
+const about = imagenSeccion(datos.portada.imagen, "../assets/secciones/salida-cena.jpg");
+const ctaImagen = imagenSeccion(
+  datos.llamadoAccion.imagen,
+  "../assets/secciones/deporte-comunidad.jpg",
+);
 
 const tintsByIcon: Record<string, string> = {
   heart: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200",
@@ -25,14 +32,16 @@ const iconoDe = (icono: string) => icono as IconName;
 ---
 
 <Layout
-  title="Quiénes somos | Regénesis"
-  description="Conocé Regénesis, una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático."
+  title={`Quiénes somos | ${marca.nombre}`}
+  description={`Conocé ${marca.nombre}, una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático.`}
 >
   <PageHero
     title={datos.portada.titulo}
     description={datos.portada.descripcion}
     image={about}
-    imageAlt="Personas de la comunidad de Regénesis compartiendo una cena"
+    imageAlt={
+      datos.portada.imagenAlt || `Personas de la comunidad de ${marca.nombre} compartiendo una cena`
+    }
   />
 
   <!-- Presentación -->
@@ -188,5 +197,6 @@ const iconoDe = (icono: string) => icono as IconName;
     heading={datos.llamadoAccion.titulo}
     subheading={datos.llamadoAccion.subtitulo}
     secondaryAction={acciones.informacion}
+    backgroundImage={ctaImagen}
   />
 </Layout>

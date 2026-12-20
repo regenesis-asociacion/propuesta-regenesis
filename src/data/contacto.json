@@ -1,0 +1,9 @@
+{
+  "portada": {
+    "imagen": "../assets/secciones/charla-escucha.jpg",
+    "imagenAlt": "Personas conversando en un espacio de escucha de Regénesis"
+  },
+  "llamadoAccion": {
+    "imagen": "../assets/secciones/deporte-comunidad.jpg"
+  }
+}

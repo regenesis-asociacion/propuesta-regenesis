@@ -1,0 +1,9 @@
+{
+  "portada": {
+    "imagen": "../assets/secciones/deporte-comunidad.jpg",
+    "imagenAlt": "Personas jugando al deporte en comunidad"
+  },
+  "llamadoAccion": {
+    "imagen": "../assets/secciones/deporte-comunidad.jpg"
+  }
+}

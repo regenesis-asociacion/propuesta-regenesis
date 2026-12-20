@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { redSocial } from "../lib/contacto";
+import { marca } from "../lib/marca";
 import type { IconName } from "../types/icons";
 
 interface Red {
@@ -52,7 +53,7 @@ const redes: Red[] = [
         align="center"
         eyebrow="Comunidad en redes"
         title="Seguinos en nuestras redes"
-        description="Conocé el día a día de Regénesis, nuestras actividades y las novedades de la comunidad."
+        description={`Conocé el día a día de ${marca.nombre}, nuestras actividades y las novedades de la comunidad.`}
         class="mb-10"
       />
 
@@ -62,7 +63,7 @@ const redes: Red[] = [
             href={red.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visitar el ${red.label} de Regénesis (se abre en una nueva pestaña)`}
+            aria-label={`Visitar el ${red.label} de ${marca.nombre} (se abre en una nueva pestaña)`}
             class="group card card-interactive flex h-full flex-col p-8"
           >
             <div class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${red.tint}`}>

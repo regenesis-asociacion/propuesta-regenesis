@@ -1,5 +1,6 @@
 import type { ButtonVariant } from "../types/design-system";
 import type { IconName } from "../types/icons";
+import { marca } from "./marca";
 import { rutas } from "./rutas";
 
 /**
@@ -51,7 +52,7 @@ export const acciones = {
     variant: "outline",
   },
   quienesSomos: {
-    label: "Conocé Regénesis",
+    label: `Conocé ${marca.nombre}`,
     href: rutas.quienesSomos,
     variant: "outline",
   },

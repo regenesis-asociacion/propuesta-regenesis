@@ -9,9 +9,10 @@ interface Props {
   title: string;
   summary: string;
   link: string;
+  imageAlt?: string;
 }
 
-const { image, title, summary, link } = Astro.props;
+const { image, title, summary, link, imageAlt } = Astro.props;
 const imagePlaceholder = await placeholderStyle(image);
 ---
 
@@ -19,7 +20,7 @@ const imagePlaceholder = await placeholderStyle(image);
   <div class="aspect-[16/10] overflow-hidden">
     <Image
       src={image}
-      alt={title}
+      alt={imageAlt?.trim() || title}
       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       style={imagePlaceholder}
       widths={[320, 480, 640, 800]}

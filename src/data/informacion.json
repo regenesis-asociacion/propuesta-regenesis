@@ -1,7 +1,9 @@
 {
   "portada": {
     "titulo": "Información y orientación sobre consumos problemáticos",
-    "descripcion": "Información clara, materiales de orientación y acompañamiento para quienes atraviesan un consumo problemático y para sus familias. Pedir ayuda es un primer paso, y no hace falta darlo solo."
+    "descripcion": "Información clara, materiales de orientación y acompañamiento para quienes atraviesan un consumo problemático y para sus familias. Pedir ayuda es un primer paso, y no hace falta darlo solo.",
+    "imagen": "../assets/secciones/charla-grupo.jpg",
+    "imagenAlt": "Grupo de personas de la comunidad de Regénesis en un encuentro"
   },
   "ayudaInmediata": {
     "titulo": "¿Necesitás hablar con alguien ahora?",
@@ -42,6 +44,8 @@
   "necesitasAyuda": {
     "etiquetaIndice": "Si necesitás ayuda",
     "titulo": "Si necesitás ayuda",
+    "imagen": "../assets/secciones/charla-escucha.jpg",
+    "imagenAlt": "Personas conversando en un espacio de escucha de Regénesis",
     "intro": "Si sentís que el consumo se te fue de las manos, o que te está haciendo daño, no estás solo ni sola. Pedir ayuda no te compromete a nada y no te define: es una forma de cuidarte.",
     "pasos": [
       {
@@ -68,6 +72,8 @@
     "antetitulo": "Para familias",
     "titulo": "Para familiares y seres queridos",
     "descripcion": "Cuando alguien cercano atraviesa un consumo problemático, toda la familia se ve afectada. Es normal sentir miedo, enojo, cansancio o culpa. Vos también podés pedir orientación y acompañamiento.",
+    "imagen": "../assets/secciones/taller-oficios.jpg",
+    "imagenAlt": "Personas trabajando en el taller de oficios de Regénesis",
     "ayudaTitulo": "Qué te puede ayudar",
     "ayuda": [
       "Hablar en un momento tranquilo, sin reproches y desde la preocupación",
@@ -124,6 +130,7 @@
   },
   "llamadoAccion": {
     "titulo": "Estamos para escucharte",
-    "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros.\n341-2005190"
+    "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros.",
+    "imagen": "../assets/secciones/deporte-comunidad.jpg"
   }
 }
