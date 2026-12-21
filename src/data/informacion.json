@@ -2,12 +2,12 @@
   "portada": {
     "titulo": "Información y orientación sobre consumos problemáticos",
     "descripcion": "Información clara, materiales de orientación y acompañamiento para quienes atraviesan un consumo problemático y para sus familias. Pedir ayuda es un primer paso, y no hace falta darlo solo.",
-    "imagen": "../assets/secciones/charla-grupo.jpg",
+    "imagen": "../assets/secciones/1000324365-623d9f5a3f00ef2ab4c9ea5873264e5d-4-9-2023-10-05-05-p-m.jpg",
     "imagenAlt": "Grupo de personas de la comunidad de Regénesis en un encuentro"
   },
   "ayudaInmediata": {
     "titulo": "¿Necesitás hablar con alguien ahora?",
-    "texto": "La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita, anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a sus familiares y amigos. Si hay una emergencia o riesgo para la vida, llamá al 911.",
+    "texto": "La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita, anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a sus familiares y amigos. Si sos de la prov. Santa Fe APRECOD 0800-268-5640- WhatsApp 341-5407653. Si hay una emergencia o riesgo para la vida, llamá al 911.",
     "boton": "Llamar al 141"
   },
   "consumosProblematicos": {
@@ -44,7 +44,7 @@
   "necesitasAyuda": {
     "etiquetaIndice": "Si necesitás ayuda",
     "titulo": "Si necesitás ayuda",
-    "imagen": "../assets/secciones/charla-escucha.jpg",
+    "imagen": "../assets/secciones/1000627990-eb9ca8b1eeb6fbea0eae426bf01b0926-28-6-2025-8-55-09-a-m.jpg",
     "imagenAlt": "Personas conversando en un espacio de escucha de Regénesis",
     "intro": "Si sentís que el consumo se te fue de las manos, o que te está haciendo daño, no estás solo ni sola. Pedir ayuda no te compromete a nada y no te define: es una forma de cuidarte.",
     "pasos": [
@@ -72,7 +72,7 @@
     "antetitulo": "Para familias",
     "titulo": "Para familiares y seres queridos",
     "descripcion": "Cuando alguien cercano atraviesa un consumo problemático, toda la familia se ve afectada. Es normal sentir miedo, enojo, cansancio o culpa. Vos también podés pedir orientación y acompañamiento.",
-    "imagen": "../assets/secciones/taller-oficios.jpg",
+    "imagen": "../assets/secciones/9869eb59-bc98-48e9-bf68-77f4827aac79.jpg",
     "imagenAlt": "Personas trabajando en el taller de oficios de Regénesis",
     "ayudaTitulo": "Qué te puede ayudar",
     "ayuda": [
@@ -131,6 +131,6 @@
   "llamadoAccion": {
     "titulo": "Estamos para escucharte",
     "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros.",
-    "imagen": "../assets/secciones/deporte-comunidad.jpg"
+    "imagen": "../assets/secciones/logo-nuevo-regenesis.jpg"
   }
 }
