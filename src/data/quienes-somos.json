@@ -2,8 +2,8 @@
   "portada": {
     "titulo": "Quiénes somos",
     "descripcion": "Regénesis es una asociación civil de Rosario comprometida con el acompañamiento de personas que atraviesan situaciones de consumo problemático y adicciones. Creemos que cada persona tiene una historia única y merece ser escuchada, comprendida y acompañada sin prejuicios.",
-    "imagen": "../assets/secciones/salida-cena.jpg",
-    "imagenAlt": "Personas de la comunidad de Regénesis compartiendo una cena"
+    "imagen": "../assets/secciones/whatsapp-image-2026-12-20-at-19-19-24.jpeg",
+    "imagenAlt": "Personas de la comunidad de Regénesis"
   },
   "presentacion": {
     "antetitulo": "Regénesis",
@@ -70,6 +70,6 @@
   "llamadoAccion": {
     "titulo": "Estamos para escucharte",
     "subtitulo": "Si necesitás orientación o querés conocer más sobre Regénesis, ponete en contacto con nosotros.",
-    "imagen": "../assets/secciones/deporte-comunidad.jpg"
+    "imagen": "../assets/secciones/whatsapp-image-2026-12-20-at-19-25-20.jpeg"
   }
 }
