@@ -1,14 +1,14 @@
 ---
-title: " Talleres de Oficios"
+title: "Talleres de oficios"
 slug: taller
 type: taller
 date: 2026-11-02
 time: 10:00
 endTime: 13:00
-location: Sede Regénesis, Barrio Belgrano, Rosario.
+location: Sede Regénesis, Barrio Belgrano, Rosario
 modality: presencial
 summary: >-
-  Un espacio capacitarse, recuperando hábitos de trabajo, responsabilidad y
+  Un espacio para capacitarse, recuperando hábitos de trabajo, responsabilidad y
   cuidado.
 cover: ../../assets/actividades/1000627990-eb9ca8b1eeb6fbea0eae426bf01b0926-28-6-2025-8-55-09-a-m-1.jpg
 gallery:
@@ -18,4 +18,4 @@ gallery:
   - ../../assets/actividades/img-20230417-wa0016.jpg
 published: true
 ---
-En Regenesis consideramos que la capacitación en oficios es una herramienta fundamental dentro del proceso de recuperación de las adicciones y la inclusión sociolaboral. Brindamos espacios de aprendizaje teórico y práctico que les permiten adquirir conocimientos, desarrollar habilidades, descubrir sus capacidades y generar nuevas oportunidades para su futuro. A través de la formación en diferentes oficios, promovemos la responsabilidad, la perseverancia, la autonomía, la autoestima, el trabajo en equipo y la incorporación de hábitos laborales saludables.
+En Regénesis consideramos que la capacitación en oficios es una herramienta fundamental dentro del proceso de recuperación de las adicciones y la inclusión sociolaboral. Brindamos espacios de aprendizaje teórico y práctico que les permiten adquirir conocimientos, desarrollar habilidades, descubrir sus capacidades y generar nuevas oportunidades para su futuro. A través de la formación en diferentes oficios, promovemos la responsabilidad, la perseverancia, la autonomía, la autoestima, el trabajo en equipo y la incorporación de hábitos laborales saludables.

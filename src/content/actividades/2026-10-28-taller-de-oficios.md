@@ -8,7 +8,7 @@ endTime: 17:00
 location: Sede Regénesis, Zona Noroeste, Barrio Belgrano
 modality: presencial
 summary: >-
-  En Regenesis consideramos que la capacitación en oficios es una herramienta
+  En Regénesis consideramos que la capacitación en oficios es una herramienta
   fundamental dentro del proceso de recuperación de las adicciones y la
   inclusión sociolaboral.
 coverAlt: Personas trabajando en la restauración de muebles en el taller de oficios

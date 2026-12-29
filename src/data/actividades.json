@@ -1,7 +1,7 @@
 {
   "portada": {
     "imagen": "../assets/secciones/deporte-comunidad.jpg",
-    "imagenAlt": "Personas jugando al deporte en comunidad"
+    "imagenAlt": "Personas haciendo deporte en comunidad"
   },
   "llamadoAccion": {
     "imagen": "../assets/secciones/deporte-comunidad.jpg"

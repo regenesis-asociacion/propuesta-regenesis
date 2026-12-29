@@ -1,5 +1,5 @@
 ---
-title: Taller Terapéutico
+title: Taller terapéutico
 slug: charla-prevencion
 type: charla
 date: 2026-11-06
@@ -11,7 +11,7 @@ summary: >
   Cada taller tiene una finalidad terapéutica y se integra al proceso de
   recuperación. Buscamos que quienes transitan un tratamiento puedan redescubrir
   sus potencialidades, recuperar la capacidad de disfrutar sin consumir,
-  fortalecer su autoestima y adquirir nuevas herramientas 
+  fortalecer su autoestima y adquirir nuevas herramientas.
 cover: ../../assets/actividades/charla-grupo.jpg
 coverAlt: Grupo de personas participando de una charla en Regénesis
 gallery:
@@ -21,7 +21,7 @@ gallery:
   - ../../assets/actividades/1000627990-eb9ca8b1eeb6fbea0eae426bf01b0926-28-6-2025-8-55-09-a-m.jpg
 published: true
 ---
-En Regenesis, los talleres terapéuticos forman parte fundamental del tratamiento integral de las adicciones, desde un abordaje integral. A través de diferentes actividades individuales y grupales, promovemos el autoconocimiento, la regulación emocional, el desarrollo de habilidades sociales, la creatividad, la autonomía y la construcción de hábitos saludables.
+En Regénesis, los talleres terapéuticos son parte fundamental del tratamiento de las adicciones desde un abordaje integral. A través de diferentes actividades individuales y grupales, promovemos el autoconocimiento, la regulación emocional, el desarrollo de habilidades sociales, la creatividad, la autonomía y la construcción de hábitos saludables.
 
 Nuestros espacios incluyen:
 

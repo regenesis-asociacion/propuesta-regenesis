@@ -87,8 +87,10 @@
 
   /* Semantic Colors */
   --color-theme-success: #10b981; /* green-500 */
+  --color-theme-success-strong: #047857; /* green-700: fondo con texto blanco (contraste AA) */
   --color-theme-warning: #f59e0b; /* amber-500 */
   --color-theme-error: #ef4444; /* red-500 */
+  --color-theme-error-strong: #b91c1c; /* red-700: fondo con texto blanco (contraste AA) */
   --color-theme-info: #3b82f6; /* blue-500 */
 
   /* Overlay/Gradient Colors */
@@ -322,6 +324,33 @@
 
   &:hover {
     background-color: color-mix(in srgb, var(--color-theme-primary) 8%, transparent);
+  }
+}
+
+/* Botones para copiar datos (alias, CBU, CUIT).
+   El ancho mínimo reserva espacio para que el texto no cambie el layout al pasar
+   de "Copiar" a "¡Copiado!"; el estado también se anuncia con texto e ícono. */
+.copy-button {
+  @apply inline-flex min-h-11 min-w-32 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors;
+  background-color: var(--color-theme-surface);
+  border-color: var(--color-theme-border);
+  color: var(--color-theme-primary);
+
+  &:hover {
+    border-color: var(--color-theme-primary);
+    background-color: var(--color-theme-surface-hover);
+  }
+
+  &[data-copy-state="copied"] {
+    background-color: var(--color-theme-success-strong);
+    border-color: var(--color-theme-success-strong);
+    color: #ffffff;
+  }
+
+  &[data-copy-state="error"] {
+    background-color: var(--color-theme-error-strong);
+    border-color: var(--color-theme-error-strong);
+    color: #ffffff;
   }
 }
 

@@ -10,12 +10,29 @@ interface Props {
   image?: ImageMetadata;
   /** Texto alternativo de la imagen. Vacío si es puramente decorativa. */
   imageAlt?: string;
+  /**
+   * Cómo se ajusta la imagen al alto del hero: `cover` llena el espacio
+   * (puede recortar) y `contain` muestra la imagen completa respetando su
+   * proporción original, con menos ancho en pantallas grandes.
+   */
+  imageFit?: "cover" | "contain";
   /** Set to true for above-the-fold hero images to optimize LCP */
   priority?: boolean;
 }
 
-const { title, description, image, imageAlt = "", priority = true } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  imageAlt = "",
+  imageFit = "cover",
+  priority = true,
+} = Astro.props;
 const imagePlaceholder = image ? await placeholderStyle(image) : undefined;
+const imageClass =
+  imageFit === "contain"
+    ? "mx-auto block h-auto max-h-[350px] w-auto max-w-full rounded-2xl lg:max-h-[450px]"
+    : "w-full h-[350px] lg:h-[450px] object-cover rounded-2xl";
 ---
 
 <section class="w-full bg-theme-surface-muted section">
@@ -38,7 +55,7 @@ const imagePlaceholder = image ? await placeholderStyle(image) : undefined;
               widths={[480, 768, 1100, 1600]}
               sizes="(min-width: 768px) 50vw, 100vw"
               quality={70}
-              class="w-full h-[350px] lg:h-[450px] object-cover rounded-2xl"
+              class={imageClass}
               style={imagePlaceholder}
               loading={priority ? "eager" : "lazy"}
               fetchpriority={priority ? "high" : "auto"}
