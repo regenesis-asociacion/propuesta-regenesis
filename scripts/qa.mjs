@@ -402,6 +402,112 @@ try {
     await page.close();
   }
 
+  // 6b. Actividad: toda la tarjeta abre el detalle con un enlace estirado.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${BASE}/actividades/`, { waitUntil: "networkidle" });
+    const card = page.locator("[data-activity-card]:not([hidden])").first();
+    const href = await card.locator("h3 a").getAttribute("href");
+    check(
+      "cada tarjeta de actividad tiene un solo enlace al detalle",
+      (await card.locator(`a[href="${href}"]`).count()) === 1,
+    );
+    await card.scrollIntoViewIfNeeded();
+    const summary = await card.locator("p").first().boundingBox();
+    if (summary) {
+      await page.mouse.click(summary.x + summary.width / 2, summary.y + summary.height / 2);
+    }
+    await page.waitForURL((url) => url.pathname === href);
+    check(
+      "tocar cualquier parte de la tarjeta de actividad abre el detalle",
+      new URL(page.url()).pathname === href,
+      new URL(page.url()).pathname,
+    );
+    await page.close();
+  }
+
+  // 6c. Preguntas frecuentes: toda la tarjeta abre y cierra la respuesta.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${BASE}/donar/`, { waitUntil: "networkidle" });
+    const details = page.locator("main details").first();
+    check(
+      "la primera pregunta frecuente arranca cerrada",
+      !(await details.evaluate((element) => element.open)),
+    );
+    await details.scrollIntoViewIfNeeded();
+    const closed = await details.boundingBox();
+    if (closed) {
+      await page.mouse.click(closed.x + closed.width - 14, closed.y + closed.height - 10);
+    }
+    await page.waitForTimeout(100);
+    check(
+      "tocar el borde de la tarjeta abre la pregunta frecuente",
+      await details.evaluate((element) => element.open),
+    );
+    const answer = await details.locator("p").first().boundingBox();
+    if (answer) {
+      await page.mouse.click(answer.x + answer.width / 2, answer.y + answer.height / 2);
+    }
+    await page.waitForTimeout(100);
+    check(
+      "tocar la respuesta vuelve a cerrar la pregunta frecuente",
+      !(await details.evaluate((element) => element.open)),
+    );
+    await details.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    check(
+      "el teclado sigue abriendo la pregunta frecuente",
+      await details.evaluate((element) => element.open),
+    );
+    await page.keyboard.press("Enter");
+    await page.close();
+  }
+
+  // 6d. Botón Volver arriba: aparece al bajar, contrasta y vuelve al inicio.
+  {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    const button = page.locator("[data-back-to-top]");
+    check(
+      "el botón Volver arriba arranca oculto",
+      (await button.getAttribute("aria-hidden")) === "true",
+    );
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForTimeout(200);
+    const style = await button.evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return {
+        hidden: element.getAttribute("aria-hidden"),
+        background: computed.backgroundColor,
+        color: computed.color,
+        opacity: computed.opacity,
+      };
+    });
+    check(
+      "el botón Volver arriba aparece al bajar",
+      style.hidden === "false" && style.opacity === "1",
+    );
+    check(
+      "el botón Volver arriba usa fondo de marca con ícono blanco",
+      style.background.startsWith("rgb(") &&
+        style.background !== "rgb(255, 255, 255)" &&
+        style.color === "rgb(255, 255, 255)",
+      `${style.background} / ${style.color}`,
+    );
+    await button.click();
+    await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 3000 });
+    check(
+      "Volver arriba lleva al inicio de la página",
+      (await page.evaluate(() => window.scrollY)) === 0,
+    );
+    check(
+      "Volver arriba devuelve el foco al contenido",
+      (await page.evaluate(() => document.activeElement?.id)) === "contenido",
+    );
+    await page.close();
+  }
+
   // 7. 404, robots, sitemap y datos estructurados.
   {
     const notFound = await fetch(`${BASE}/pagina-que-no-existe/`);
