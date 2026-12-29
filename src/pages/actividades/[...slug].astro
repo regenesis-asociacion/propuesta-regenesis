@@ -1,30 +1,30 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import Layout from "../../layouts/Layout.astro";
+import { type CollectionEntry, getCollection, render } from "astro:content";
 import ActivityTypeBadge from "../../components/ActivityTypeBadge.astro";
-import PhotoGallery from "../../components/PhotoGallery.astro";
-import CallToActionSection from "../../components/CallToActionSection.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
-import Heading from "../../components/Heading.astro";
 import Button from "../../components/Button.astro";
+import CallToActionSection from "../../components/CallToActionSection.astro";
+import Heading from "../../components/Heading.astro";
 import Icon from "../../components/Icon.astro";
-import { acciones } from "../../lib/acciones";
-import { whatsappUrl } from "../../lib/contacto";
-import { rutas } from "../../lib/rutas";
-import { withBase } from "../../lib/url";
-import { imagenSeccion, placeholderStyle } from "../../lib/images";
-import { marca } from "../../lib/marca";
+import PhotoGallery from "../../components/PhotoGallery.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
 import datosPagina from "../../data/actividades.json";
+import Layout from "../../layouts/Layout.astro";
+import { acciones } from "../../lib/acciones";
 import {
-  MODALITY_LABELS,
   formatActivityDate,
   formatActivityTime,
   getActivityPhotos,
   getActivitySlug,
   googleCalendarUrl,
   isUpcoming,
+  MODALITY_LABELS,
 } from "../../lib/actividades";
+import { whatsappUrl } from "../../lib/contacto";
+import { imagenSeccion, placeholderStyle } from "../../lib/images";
+import { marca } from "../../lib/marca";
+import { rutas } from "../../lib/rutas";
+import { withBase } from "../../lib/url";
 
 export async function getStaticPaths() {
   const activities = await getCollection("actividades", ({ data }) => data.published !== false);
@@ -235,13 +235,14 @@ const breadcrumbStructuredData: Record<string, unknown> = {
         {cover && (
           <div class="overflow-hidden rounded-2xl shadow-xl">
             <Image
+              format="avif"
               src={cover}
               alt={data.coverAlt ?? data.title}
               widths={[480, 800, 1200, 1600]}
               sizes="(min-width: 1024px) 50vw, 100vw"
               loading="eager"
               fetchpriority="high"
-              quality={70}
+              quality={50}
               class="max-h-[540px] w-full object-cover"
               style={coverPlaceholder}
             />

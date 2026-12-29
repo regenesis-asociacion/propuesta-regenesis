@@ -1,5 +1,5 @@
-import type { IconName } from "../types/icons";
 import navData from "../data/navegacion.json";
+import type { IconName } from "../types/icons";
 import { marca } from "./marca";
 
 export interface NavLink {

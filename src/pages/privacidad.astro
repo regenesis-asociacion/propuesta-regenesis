@@ -1,11 +1,11 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
+import PageHero from "../components/PageHero.astro";
+import datosPagina from "../data/privacidad.json";
+import Layout from "../layouts/Layout.astro";
 import { contacto } from "../lib/contacto";
 import { imagenSeccion } from "../lib/images";
 import { marca } from "../lib/marca";
-import datosPagina from "../data/privacidad.json";
 
 const ctaImagen = imagenSeccion(
   datosPagina.llamadoAccion.imagen,

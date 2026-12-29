@@ -1,9 +1,9 @@
 // @ts-check
-import { readFile, readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
 
 // Sitio publicado en GitHub Pages con dominio propio.
 // Final URL: https://regenesis.com.ar/ (raíz, sin subdirectorio)
@@ -37,6 +37,14 @@ export default defineConfig({
       },
     }),
   ],
+  image: {
+    service: {
+      entrypoint: "astro/assets/services/sharp",
+      config: {
+        avif: { effort: 2 },
+      },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

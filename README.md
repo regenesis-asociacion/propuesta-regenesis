@@ -71,14 +71,16 @@ El proyecto se actualiza automáticamente al guardar cambios.
 Otros comandos útiles:
 
 ```bash
-npm run check        # Validación de tipos y contenido
-npm run build        # Check + build de producción
-npm run preview      # Servir el resultado de dist/
-npm run format       # Formatear con Prettier
-npm run format:check # Verificar formato sin modificar archivos
-npm run check:links  # Verificar enlaces y anclas internas sobre dist/
-npm run monitor      # Revisar el sitio publicado y su certificado (requiere red)
-npm run lighthouse   # Lighthouse móvil con presupuestos (requiere build)
+npm run check      # Validación de tipos y contenido
+npm run lint       # Biome: lint, formato e imports (sin escribir archivos)
+npm run format     # Aplicar el formato de Biome
+npm run test       # Vitest: lógica de actividades, sitio y datos
+npm run build      # Build de producción en dist/
+npm run preview    # Servir el resultado de dist/
+npm run qa         # axe WCAG 2.2 AA (claro y oscuro), enlaces, peso, LCP, móvil y flujos
+npm run lighthouse # Lighthouse CI móvil (3 corridas por página, requiere build)
+npm run verificar  # lint + check + test + build + qa + lighthouse
+npm run monitor    # Revisar el sitio publicado y su certificado (requiere red)
 ```
 
 ---
@@ -276,7 +278,7 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 
 - Las actividades con fecha de hoy o posterior aparecen en **Próximas actividades**. Al pasar la fecha, se mueven solas a **Actividades realizadas**.
 - El workflow incluye un rebuild diario para actualizar ese estado aunque no haya commits nuevos.
-- Las fotos se optimizan en build: Astro genera versiones WebP responsive para tarjetas, galerías y visor ampliado. Se recomienda subir imágenes JPG o WebP de hasta 1600 px de ancho. Para el hero del inicio conviene una versión de al menos 1920 px.
+- Las fotos se optimizan solas en cada build: Astro (con Sharp) genera versiones AVIF responsive para tarjetas, galerías, heroes y visor ampliado, y un fondo borroso de carga. Se recomienda subir imágenes JPG o WebP de hasta 1600 px de ancho. Para el hero del inicio conviene una versión de al menos 1920 px.
 - La galería de cada actividad se puede navegar con las flechas ←/→ del teclado y devuelve el foco al botón que abrió la foto.
 - Las primeras publicaciones son ejemplos basados en actividades públicas del centro. Se pueden editar o eliminar desde Pages CMS.
 - Si cambiás el slug de una actividad ya publicada, también cambia su URL. Las direcciones anteriores no redirigen automáticamente.
@@ -285,7 +287,7 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 
 - GitHub Actions publica en GitHub Pages cuando el CI de `master` termina en verde, y reconstruye a diario para actualizar el estado de las actividades.
 - El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. NIC.ar sólo delega el dominio a un proveedor de DNS (Cloudflare), que es donde se cargan los registros A/AAAA del dominio raíz y el CNAME de `www` hacia `regenesis-asociacion.github.io`.
-- El workflow de CI corre en pull requests y pushes: formato (salvo `src/content` y `src/data`, que edita Pages CMS), build, verificación de enlaces internos y Lighthouse móvil con presupuestos (rendimiento ≥ 90, accesibilidad, buenas prácticas y SEO 100, LCP ≤ 2,5 s —3,2 s en `/actividades/`—, CLS ≤ 0,1, TBT ≤ 200 ms y ≤ 500 KB).
+- El workflow de CI corre en pull requests y pushes lo mismo que `npm run verificar`: auditoría de dependencias (`npm audit --audit-level=high`), lint y formato con Biome (sin tocar `src/content` ni `src/data`, que edita Pages CMS), tipos, tests con Vitest, build, QA con Playwright y axe-core, y Lighthouse CI móvil. El portón de Lighthouse exige 100 en rendimiento, accesibilidad, buenas prácticas y SEO en las 8 rutas que mide (Inicio, Donar, Quiénes somos, Información, Actividades, Contacto, Privacidad y una actividad), con LCP ≤ 2,5 s, CLS ≤ 0,1 y TBT ≤ 200 ms. El servidor local de QA y Lighthouse sirve `dist/` con gzip, como GitHub Pages en producción.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
 
 ### Monitoreo del sitio y del certificado

@@ -1,26 +1,26 @@
 ---
 import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-import PageHero from "../../components/PageHero.astro";
 import ActivityCard from "../../components/ActivityCard.astro";
-import PhotoGallery from "../../components/PhotoGallery.astro";
 import CallToActionSection from "../../components/CallToActionSection.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import PhotoGallery from "../../components/PhotoGallery.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import SocialCta from "../../components/SocialCta.astro";
-import Icon from "../../components/Icon.astro";
-import { acciones } from "../../lib/acciones";
-import { imagenSeccion } from "../../lib/images";
-import { marca } from "../../lib/marca";
 import datosPagina from "../../data/actividades.json";
+import Layout from "../../layouts/Layout.astro";
+import { acciones } from "../../lib/acciones";
 import {
-  ACTIVITY_TYPES,
   ACTIVITY_TYPE_META,
+  ACTIVITY_TYPES,
   getActivityPhotos,
   isUpcoming,
   sortPast,
   sortUpcoming,
   todayInArgentina,
 } from "../../lib/actividades";
+import { imagenSeccion } from "../../lib/images";
+import { marca } from "../../lib/marca";
 
 const heroImage = imagenSeccion(
   datosPagina.portada.imagen,
@@ -82,9 +82,8 @@ const galleryPhotos = past
         description="Organizamos talleres, charlas y eventos abiertos a la comunidad. Algunas propuestas son parte del acompañamiento cotidiano y otras son encuentros especiales para compartir, aprender y construir vínculos."
       />
 
-      <div
-        class="mt-8 flex flex-wrap justify-center gap-2"
-        role="group"
+      <fieldset
+        class="m-0 mt-8 flex min-w-0 flex-wrap justify-center gap-2 border-0 p-0"
         aria-label="Filtrar actividades por tipo"
         data-activity-filters
       >
@@ -101,7 +100,7 @@ const galleryPhotos = past
             </span>
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <nav
         aria-label="Secciones de esta página"

@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import Icon from "./Icon.astro";
-import { withBase } from "../lib/url";
 import { placeholderStyle } from "../lib/images";
+import { withBase } from "../lib/url";
+import Icon from "./Icon.astro";
 
 interface Props {
   image: ImageMetadata;
@@ -19,13 +19,14 @@ const imagePlaceholder = await placeholderStyle(image);
 <a href={withBase(link)} class="group card card-interactive block overflow-hidden">
   <div class="aspect-[16/10] overflow-hidden">
     <Image
+      format="avif"
       src={image}
       alt={imageAlt?.trim() || title}
       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       style={imagePlaceholder}
       widths={[320, 480, 640, 800]}
       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-      quality={70}
+      quality={50}
     />
   </div>
   <div class="p-6">

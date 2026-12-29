@@ -202,11 +202,11 @@
 /* Custom Utilities */
 @utility container {
   margin-inline: auto;
-  padding-inline: theme(spacing.4);
+  padding-inline: calc(var(--spacing) * 4);
   max-width: theme(--breakpoint-xxl);
 
   @media (width >= theme(--breakpoint-lg)) {
-    padding-inline: theme(spacing.8);
+    padding-inline: calc(var(--spacing) * 8);
   }
 }
 

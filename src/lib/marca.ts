@@ -44,7 +44,7 @@ const fuentes = {
 
 const archivoPublico = (ruta: string | undefined, respaldo: string) => {
   const valor = ruta?.trim();
-  return withBase(valor && valor.startsWith("/") ? valor : respaldo);
+  return withBase(valor?.startsWith("/") ? valor : respaldo);
 };
 
 const nombre = config.nombre?.trim() || "Regénesis";

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import Heading from "./Heading.astro";
 import { placeholderStyle } from "../lib/images";
+import Heading from "./Heading.astro";
 
 interface Props {
   title: string;
@@ -50,11 +50,12 @@ const imageClass =
         <div class="w-full md:w-1/2 flex items-center justify-center">
           <div class="relative w-full">
             <Image
+              format="avif"
               src={image}
               alt={imageAlt}
               widths={[480, 768, 1100, 1600]}
               sizes="(min-width: 768px) 50vw, 100vw"
-              quality={70}
+              quality={50}
               class={imageClass}
               style={imagePlaceholder}
               loading={priority ? "eager" : "lazy"}

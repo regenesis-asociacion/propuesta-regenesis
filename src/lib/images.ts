@@ -1,5 +1,5 @@
-import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 
 /**
  * Caché de placeholders por imagen y ancho. Una misma foto puede pedirse en el

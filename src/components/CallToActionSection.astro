@@ -1,10 +1,10 @@
 ---
-import heroServicesImage from "../assets/secciones/deporte-comunidad.jpg";
 import { Image } from "astro:assets";
+import heroServicesImage from "../assets/secciones/deporte-comunidad.jpg";
+import { type Accion, acciones } from "../lib/acciones";
+import { placeholderStyle } from "../lib/images";
 import Button from "./Button.astro";
 import Heading from "./Heading.astro";
-import { placeholderStyle } from "../lib/images";
-import { acciones, type Accion } from "../lib/acciones";
 
 interface Props {
   heading: string;
@@ -32,6 +32,7 @@ const imagePlaceholder = await placeholderStyle(backgroundImage);
   {/* Imagen de fondo */}
   <div class="absolute inset-0 -z-20">
     <Image
+      format="avif"
       src={backgroundImage}
       alt=""
       class="h-full w-full object-cover object-center"

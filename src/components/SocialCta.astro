@@ -1,9 +1,9 @@
 ---
-import Icon from "./Icon.astro";
-import SectionHeading from "./SectionHeading.astro";
 import { redSocial } from "../lib/contacto";
 import { marca } from "../lib/marca";
 import type { IconName } from "../types/icons";
+import Icon from "./Icon.astro";
+import SectionHeading from "./SectionHeading.astro";
 
 interface Red {
   label: string;
@@ -63,7 +63,6 @@ const redes: Red[] = [
             href={red.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visitar el ${red.label} de ${marca.nombre} (se abre en una nueva pestaña)`}
             class="group card card-interactive flex h-full flex-col p-8"
           >
             <div class={`mb-5 flex h-14 w-14 items-center justify-center rounded-full ${red.tint}`}>
@@ -79,6 +78,7 @@ const redes: Red[] = [
                 class="transition-transform duration-300 group-hover:translate-x-1"
               />
             </span>
+            <span class="sr-only"> (se abre en una nueva pestaña)</span>
           </a>
         ))}
       </div>
