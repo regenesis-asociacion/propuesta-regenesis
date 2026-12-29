@@ -78,6 +78,7 @@ npm run format       # Formatear con Prettier
 npm run format:check # Verificar formato sin modificar archivos
 npm run check:links  # Verificar enlaces y anclas internas sobre dist/
 npm run monitor      # Revisar el sitio publicado y su certificado (requiere red)
+npm run lighthouse   # Lighthouse móvil con presupuestos (requiere build)
 ```
 
 ---
@@ -284,7 +285,7 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 
 - GitHub Actions publica en GitHub Pages cuando el CI de `master` termina en verde, y reconstruye a diario para actualizar el estado de las actividades.
 - El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. NIC.ar sólo delega el dominio a un proveedor de DNS (Cloudflare), que es donde se cargan los registros A/AAAA del dominio raíz y el CNAME de `www` hacia `regenesis-asociacion.github.io`.
-- El workflow de CI corre en pull requests y pushes: formato (salvo `src/content` y `src/data`, que edita Pages CMS), build y verificación de enlaces internos.
+- El workflow de CI corre en pull requests y pushes: formato (salvo `src/content` y `src/data`, que edita Pages CMS), build, verificación de enlaces internos y Lighthouse móvil con presupuestos (rendimiento ≥ 90, accesibilidad, buenas prácticas y SEO 100, LCP ≤ 2,5 s —3,2 s en `/actividades/`—, CLS ≤ 0,1, TBT ≤ 200 ms y ≤ 500 KB).
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
 
 ### Monitoreo del sitio y del certificado

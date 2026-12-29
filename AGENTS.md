@@ -14,6 +14,7 @@ npm run format
 npm run format:check
 npm run check:links
 npm run monitor   # revisa sitio publicado y certificado (requiere red)
+npm run lighthouse # Lighthouse móvil: home, actividades, contacto y una actividad, con presupuestos
 ```
 
 ## Estructura
@@ -39,4 +40,5 @@ npm run monitor   # revisa sitio publicado y certificado (requiere red)
 1. `npm run check` sin errores.
 2. `npm run build` sin errores.
 3. `npm run format:check`.
-4. Revisar la página afectada en móvil (375 px) y escritorio (1280 px), clara y oscura si aplica.
+4. `npm run lighthouse` con las páginas públicas en verde (rendimiento ≥ 90, accesibilidad, buenas prácticas y SEO 100, LCP ≤ 2,5 s —3,2 s en `/actividades/` hasta optimizar sus imágenes—, CLS ≤ 0,1, TBT ≤ 200 ms y ≤ 500 KB).
+5. Revisar la página afectada en móvil (375 px) y escritorio (1280 px), clara y oscura si aplica.

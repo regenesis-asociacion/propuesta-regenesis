@@ -35,3 +35,6 @@ jobs:
 
       - name: Check internal links
         run: npm run check:links
+
+      - name: Lighthouse
+        run: npm run lighthouse
