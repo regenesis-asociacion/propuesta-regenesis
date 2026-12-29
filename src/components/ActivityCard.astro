@@ -52,8 +52,8 @@ const metaItems = [
 ];
 
 const articleClass = isCompact
-  ? "card card-interactive group flex h-full flex-col p-6"
-  : "card card-interactive group flex h-full flex-col overflow-hidden";
+  ? "card card-interactive group relative flex h-full flex-col p-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-theme-primary"
+  : "card card-interactive group relative flex h-full flex-col overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-theme-primary";
 ---
 
 <article class:list={[articleClass, className]} data-activity-card data-activity-type={data.type}>
@@ -118,7 +118,10 @@ const articleClass = isCompact
         isCompact ? "mt-5" : "mt-4",
       ]}
     >
-      <a href={href} class="transition-colors hover:text-theme-primary">
+      <a
+        href={href}
+        class="transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:text-theme-primary"
+      >
         {data.title}
       </a>
     </h3>
@@ -137,17 +140,17 @@ const articleClass = isCompact
     </p>
 
     <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-      <a href={href} class="inline-flex items-center gap-1 font-semibold text-theme-primary">
+      <span class="inline-flex items-center gap-1 font-semibold text-theme-primary">
         Ver actividad
         <Icon
           name="chevron-right"
           size="sm"
           class="transition-transform group-hover:translate-x-1"
         />
-      </a>
+      </span>
 
       {!isCompact && data.registrationUrl && isUpcomingActivity && (
-        <Button href={data.registrationUrl} class="text-sm">
+        <Button href={data.registrationUrl} class="relative z-10 text-sm">
           Inscribirme
         </Button>
       )}

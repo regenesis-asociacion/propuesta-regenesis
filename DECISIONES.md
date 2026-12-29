@@ -19,6 +19,13 @@ Registro de decisiones durables y aprendizajes del proyecto. Lo específico del 
 - **Aprendizaje:** AVIF con `quality={70}` pesaba más que WebP a igual número; con `quality={50}` y `effort: 2` se logra el menor peso sin volver lento el build. El peso total de Lighthouse bajó de 484 KB a 297 KB en Inicio.
 - **Revisar si:** el tiempo de build en CI o deploy se vuelve un problema o si alguna foto nueva se ve mal con `quality={50}`.
 
+## 2026-12-29 — Tarjetas y preguntas frecuentes clickeables en toda su superficie
+
+- **Tarjetas de actividad:** el título es el único enlace real y se estira sobre toda la tarjeta con `after:absolute after:inset-0` (el artículo es `relative`); «Ver actividad» pasa a ser texto visual y «Inscribirme», si existe, queda por encima con `relative z-10`. El foco de teclado dibuja un contorno alrededor de la tarjeta (`has-[a:focus-visible]`). Así toda la superficie navega sin anidar enlaces.
+- **Preguntas frecuentes:** `<details>` es `relative` y `<summary>` tiene un `::after` absoluto que cubre toda la tarjeta; tocar en cualquier parte (borde, pregunta o respuesta) abre y cierra, y el teclado sigue funcionando con Enter sobre el `summary`.
+- **Botón Volver arriba:** fondo azul de marca (`bg-theme-primary-solid`) con ícono blanco, 48×48 px y sombra más marcada, para que se note sobre fondos claros y oscuros. Antes era blanco con borde gris e ícono gris.
+- **Comprobaciones:** el QA prueba que tocar el resumen de una tarjeta abre su detalle, que la tarjeta tiene un solo enlace al detalle, que tocar el borde o la respuesta de una FAQ la abre/cierra y que «Volver arriba» aparece, contrasta, vuelve al inicio y devuelve el foco al contenido.
+
 ## 2026-12-29 — Seguridad y mantenimiento
 
 - **Dependabot se mantiene** (decisión de Mariano): no se reemplaza por Renovate en este repositorio. Revisa semanalmente npm y mensualmente GitHub Actions.
