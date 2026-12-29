@@ -4,6 +4,10 @@ dist/
 # generated types
 .astro/
 
+# reportes de QA y Lighthouse
+.lighthouseci/
+test-results/
+
 # dependencies
 node_modules/
 

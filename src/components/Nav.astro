@@ -1,13 +1,14 @@
 ---
 // src/components/Nav.astro
-import Icon from "./Icon.astro";
-import ThemeToggle from "./ThemeToggle.astro";
-import Button from "./Button.astro";
-import { nav } from "../lib/nav";
-import { marca } from "../lib/marca";
+
 import { acciones } from "../lib/acciones";
 import { donacionEstado } from "../lib/donacion";
+import { marca } from "../lib/marca";
+import { nav } from "../lib/nav";
 import { withBase } from "../lib/url";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 // La donación se promociona en el header solo cuando hay un método activo.
 const mostrarDonar = donacionEstado.hayMetodo;

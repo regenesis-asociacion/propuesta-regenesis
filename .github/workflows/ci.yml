@@ -27,14 +27,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check formatting
-        run: npm run format:check
+      - name: Auditoría de dependencias
+        run: npm audit --audit-level=high
 
-      - name: Build site
+      - name: Lint y formato
+        run: npm run lint
+
+      - name: Tipos
+        run: npm run check
+
+      - name: Tests
+        run: npm run test
+
+      - name: Build
         run: npm run build
 
-      - name: Check internal links
-        run: npm run check:links
+      - name: Instalar Chromium
+        run: npx playwright-core install --with-deps chromium
+
+      - name: QA
+        run: npm run qa
 
       - name: Lighthouse
         run: npm run lighthouse

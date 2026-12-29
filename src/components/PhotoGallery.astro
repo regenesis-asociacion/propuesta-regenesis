@@ -1,8 +1,8 @@
 ---
-import { Image, getImage } from "astro:assets";
-import Icon from "./Icon.astro";
+import { getImage, Image } from "astro:assets";
 import type { ActivityPhoto } from "../lib/actividades";
 import { placeholderStyle } from "../lib/images";
+import Icon from "./Icon.astro";
 
 interface Props {
   photos: ActivityPhoto[];
@@ -50,12 +50,13 @@ const columnClasses: Record<number, string> = {
           aria-label={`Ampliar foto: ${photo.alt}`}
         >
           <Image
+            format="avif"
             src={photo.src}
             alt={photo.alt}
             widths={[240, 480, 720]}
             sizes="(min-width: 768px) 33vw, 50vw"
             loading="lazy"
-            quality={65}
+            quality={50}
             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             style={photo.placeholder}
           />

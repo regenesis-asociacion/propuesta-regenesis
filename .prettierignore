@@ -1,9 +1,0 @@
-node_modules
-dist
-.astro
-package-lock.json
-public
-
-# Contenido y datos editados desde Pages CMS (su formato YAML no lo controla Prettier)
-src/content
-src/data

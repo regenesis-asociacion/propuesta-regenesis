@@ -1,14 +1,14 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
-import SectionHeading from "../components/SectionHeading.astro";
 import Icon from "../components/Icon.astro";
-import type { IconName } from "../types/icons";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import datos from "../data/quienes-somos.json";
+import Layout from "../layouts/Layout.astro";
 import { acciones } from "../lib/acciones";
 import { imagenSeccion } from "../lib/images";
 import { marca } from "../lib/marca";
-import datos from "../data/quienes-somos.json";
+import type { IconName } from "../types/icons";
 
 const about = imagenSeccion(datos.portada.imagen, "../assets/secciones/salida-cena.jpg");
 const ctaImagen = imagenSeccion(
@@ -121,6 +121,8 @@ const iconoDe = (icono: string) => icono as IconName;
       viewBox="0 0 1440 80"
       preserveAspectRatio="none"
       class="block h-12 w-full fill-current lg:h-20"
+      aria-hidden="true"
+      focusable="false"
     >
       <path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"></path>
     </svg>
@@ -160,6 +162,8 @@ const iconoDe = (icono: string) => icono as IconName;
       viewBox="0 0 1440 80"
       preserveAspectRatio="none"
       class="block h-12 w-full fill-current lg:h-20"
+      aria-hidden="true"
+      focusable="false"
     >
       <path d="M0,0 L1440,0 L1440,40 C1200,80 960,0 720,40 C480,80 240,10 0,40 Z"></path>
     </svg>

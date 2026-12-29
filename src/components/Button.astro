@@ -1,8 +1,8 @@
 ---
-import type { ButtonVariant, ButtonSize } from "../types/design-system";
+import { isExternalHref, withBase } from "../lib/url";
+import type { ButtonSize, ButtonVariant } from "../types/design-system";
 import type { IconName } from "../types/icons";
 import Icon from "./Icon.astro";
-import { isExternalHref, withBase } from "../lib/url";
 
 interface Props {
   variant?: ButtonVariant;

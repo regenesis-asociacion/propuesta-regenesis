@@ -1,16 +1,16 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
 import Button from "../components/Button.astro";
 import CallToActionSection from "../components/CallToActionSection.astro";
 import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { donacion, donacionEstado } from "../lib/donacion";
+import datosPagina from "../data/donar.json";
+import Layout from "../layouts/Layout.astro";
+import { type Accion, acciones } from "../lib/acciones";
 import { whatsappUrl } from "../lib/contacto";
-import { acciones, type Accion } from "../lib/acciones";
+import { donacion, donacionEstado } from "../lib/donacion";
 import { imagenSeccion } from "../lib/images";
 import { marca } from "../lib/marca";
-import datosPagina from "../data/donar.json";
 
 const donarImage = imagenSeccion(
   datosPagina.portada.imagen,

@@ -1,18 +1,18 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import PageHero from "../components/PageHero.astro";
-import CallToActionSection from "../components/CallToActionSection.astro";
-import SectionHeading from "../components/SectionHeading.astro";
-import Heading from "../components/Heading.astro";
 import Button from "../components/Button.astro";
+import CallToActionSection from "../components/CallToActionSection.astro";
+import Heading from "../components/Heading.astro";
 import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import datosPagina from "../data/contacto.json";
+import Layout from "../layouts/Layout.astro";
 import { acciones } from "../lib/acciones";
 import { contacto, redSocial, whatsappUrl } from "../lib/contacto";
-import { rutas } from "../lib/rutas";
-import { withBase } from "../lib/url";
 import { imagenSeccion } from "../lib/images";
 import { marca } from "../lib/marca";
-import datosPagina from "../data/contacto.json";
+import { rutas } from "../lib/rutas";
+import { withBase } from "../lib/url";
 
 const heroImage = imagenSeccion(
   datosPagina.portada.imagen,

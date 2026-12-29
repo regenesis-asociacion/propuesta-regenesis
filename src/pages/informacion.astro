@@ -1,20 +1,20 @@
 ---
+import { Image } from "astro:assets";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
-import PageHero from "../components/PageHero.astro";
-import CallToActionSection from "../components/CallToActionSection.astro";
-import Icon from "../components/Icon.astro";
-import CheckListItem from "../components/CheckListItem.astro";
 import Button from "../components/Button.astro";
+import CallToActionSection from "../components/CallToActionSection.astro";
+import CheckListItem from "../components/CheckListItem.astro";
 import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import PageHero from "../components/PageHero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import datos from "../data/informacion.json";
+import Layout from "../layouts/Layout.astro";
 import { acciones } from "../lib/acciones";
 import { imagenSeccion, placeholderStyle } from "../lib/images";
 import { marca } from "../lib/marca";
 import { withBase } from "../lib/url";
-import datos from "../data/informacion.json";
 
 const heroInformacionImage = imagenSeccion(
   datos.portada.imagen,
@@ -154,6 +154,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
       <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
         <div class="w-full order-2 lg:order-1">
           <Image
+            format="avif"
             src={escuchaImage}
             alt={
               datos.necesitasAyuda.imagenAlt ||
@@ -163,7 +164,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
             style={escuchaPlaceholder}
             widths={[480, 700, 1000, 1080]}
             sizes="(min-width: 1024px) 45vw, 90vw"
-            quality={70}
+            quality={50}
           />
         </div>
         <div class="space-y-6 order-1 lg:order-2">
@@ -248,6 +249,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
 
       <div class="mt-12 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
         <Image
+          format="avif"
           src={tallerImage}
           alt={
             datos.familias.imagenAlt ||
@@ -257,7 +259,7 @@ const [escuchaPlaceholder, tallerPlaceholder] = await Promise.all([
           style={tallerPlaceholder}
           widths={[480, 800, 1100, 1600]}
           sizes="(min-width: 1024px) 45vw, 90vw"
-          quality={70}
+          quality={50}
         />
         <div class="space-y-4">
           <Heading level="h3" size="page">
