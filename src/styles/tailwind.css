@@ -328,10 +328,11 @@
 }
 
 /* Botones para copiar datos (alias, CBU, CUIT).
-   El ancho mínimo reserva espacio para que el texto no cambie el layout al pasar
-   de "Copiar" a "¡Copiado!"; el estado también se anuncia con texto e ícono. */
+   El ancho mínimo (144 px) reserva espacio para que el texto no cambie el layout
+   al pasar de "Copiar" a "¡Copiado!" incluso con las fuentes de respaldo de Linux
+   que usa el CI; el estado también se anuncia con texto e ícono. */
 .copy-button {
-  @apply inline-flex min-h-11 min-w-32 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors;
+  @apply inline-flex min-h-11 min-w-36 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors;
   background-color: var(--color-theme-surface);
   border-color: var(--color-theme-border);
   color: var(--color-theme-primary);
