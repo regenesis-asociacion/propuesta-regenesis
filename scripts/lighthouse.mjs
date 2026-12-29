@@ -130,10 +130,17 @@ const METRIC_LIMITS = [
 
 const BYTE_LIMIT = 500 * 1024;
 
+const RUNS = Math.max(1, Number(process.env.LIGHTHOUSE_RUNS ?? 3));
 const failures = [];
 const pct = (value) => `${Math.round((value ?? 0) * 100)}`;
 const slugFor = (path) =>
   path === "/" ? "home" : path.replace(/^\/|\/$/g, "").replaceAll("/", "-") || "home";
+const median = (values) => {
+  const sorted = values.filter((value) => typeof value === "number").sort((a, b) => a - b);
+  if (sorted.length === 0) return undefined;
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
 
 mkdirSync(OUT, { recursive: true });
 const server = await startServer("dist", PORT);
@@ -144,31 +151,46 @@ const chrome = await chromeLauncher.launch({
 
 try {
   for (const path of paths) {
-    const result = await lighthouse(
-      BASE + path,
-      { port: chrome.port, output: ["json", "html"], logLevel: "error" },
-      {
-        extends: "lighthouse:default",
-        settings: { formFactor: "mobile" },
-      },
+    const runs = [];
+    for (let run = 0; run < RUNS; run += 1) {
+      runs.push(
+        await lighthouse(
+          BASE + path,
+          { port: chrome.port, output: ["json", "html"], logLevel: "error" },
+          {
+            extends: "lighthouse:default",
+            settings: { formFactor: "mobile" },
+          },
+        ),
+      );
+    }
+    const sortedRuns = [...runs].sort(
+      (a, b) =>
+        (a.lhr.categories.performance?.score ?? 0) - (b.lhr.categories.performance?.score ?? 0),
     );
+    const result = sortedRuns[Math.floor(sortedRuns.length / 2)];
     const lhr = result.lhr;
     const [json, html] = Array.isArray(result.report) ? result.report : [result.report, ""];
     const slug = slugFor(path);
     writeFileSync(join(OUT, `${slug}.json`), json);
     if (html) writeFileSync(join(OUT, `${slug}.html`), html);
 
+    const scoreOf = (category) => median(runs.map((run) => run.lhr.categories[category]?.score));
+    const metricOf = (auditId) => median(runs.map((run) => run.lhr.audits[auditId]?.numericValue));
     const scores = Object.entries(SCORE_LIMITS)
-      .map(([category]) => `${category} ${pct(lhr.categories[category]?.score)}`)
+      .map(([category]) => `${category} ${pct(scoreOf(category))}`)
       .join(", ");
-    const lcp = Math.round(lhr.audits["largest-contentful-paint"]?.numericValue ?? 0);
-    const cls = Number((lhr.audits["cumulative-layout-shift"]?.numericValue ?? 0).toFixed(3));
-    const tbt = Math.round(lhr.audits["total-blocking-time"]?.numericValue ?? 0);
-    const kb = Math.round((lhr.audits["total-byte-weight"]?.numericValue ?? 0) / 1024);
-    console.log(`${path} → ${scores} | LCP ${lcp} ms, CLS ${cls}, TBT ${tbt} ms, ${kb} KB`);
+    const lcp = Math.round(metricOf("largest-contentful-paint") ?? 0);
+    const cls = Number((metricOf("cumulative-layout-shift") ?? 0).toFixed(3));
+    const tbt = Math.round(metricOf("total-blocking-time") ?? 0);
+    const bytes = metricOf("total-byte-weight");
+    const kb = Math.round((bytes ?? 0) / 1024);
+    console.log(
+      `${path} → ${scores} | LCP ${lcp} ms, CLS ${cls}, TBT ${tbt} ms, ${kb} KB (mediana de ${RUNS})`,
+    );
 
     for (const [category, min] of Object.entries(SCORE_LIMITS)) {
-      const score = lhr.categories[category]?.score;
+      const score = scoreOf(category);
       if (typeof score !== "number" || score < min) {
         failures.push(`${path}: ${category} ${pct(score)} < ${pct(min)}`);
         const low = (lhr.categories[category]?.auditRefs ?? [])
@@ -184,15 +206,14 @@ try {
     }
 
     for (const [auditId, label, limit, unit] of METRIC_LIMITS) {
-      const value = lhr.audits[auditId]?.numericValue;
+      const value = metricOf(auditId);
       if (typeof value !== "number" || value > limit) {
         failures.push(
-          `${path}: ${label} ${value ?? "?"}${unit ? ` ${unit}` : ""} > ${limit}${unit ? ` ${unit}` : ""}`,
+          `${path}: ${label} ${value === undefined ? "?" : Math.round(value)}${unit ? ` ${unit}` : ""} > ${limit}${unit ? ` ${unit}` : ""}`,
         );
       }
     }
 
-    const bytes = lhr.audits["total-byte-weight"]?.numericValue;
     if (typeof bytes !== "number" || bytes > BYTE_LIMIT) {
       failures.push(
         `${path}: peso total ${Math.round((bytes ?? 0) / 1024)} KB > ${Math.round(BYTE_LIMIT / 1024)} KB`,
