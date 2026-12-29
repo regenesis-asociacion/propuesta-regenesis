@@ -17,7 +17,7 @@ gallery:
   - ../../assets/actividades/1000459185-70b6b2aa9f9ececdf0d903f3b84e74dd-8-1-2024-4-37-44-p-m.jpg
   - ../../assets/actividades/1000346539-e4ee32b390ccb2be438ce8e97624033b-29-9-2023-6-36-41-a-m.jpg
 galleryAlts:
-  - "Espacio de escucha y charla "
+  - "Espacio de escucha y charla"
   - Actividad física y deporte en comunidad
 published: true
 ---

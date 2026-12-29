@@ -7,7 +7,7 @@
   },
   "ayudaInmediata": {
     "titulo": "¿Necesitás hablar con alguien ahora?",
-    "texto": "La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita, anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a sus familiares y amigos. Si sos de la prov. Santa Fe APRECOD 0800-268-5640- WhatsApp 341-5407653. Si hay una emergencia o riesgo para la vida, llamá al 911.",
+    "texto": "La Línea 141 de la SEDRONAR brinda orientación y contención en adicciones. Es gratuita, anónima, funciona las 24 horas todos los días y atiende tanto a quienes consumen como a sus familiares y amigos. Si sos de la provincia de Santa Fe, comunicate con APRECOD al 0800-268-5640 o por WhatsApp al 341-5407653. Si hay una emergencia o riesgo para la vida, llamá al 911.",
     "boton": "Llamar al 141"
   },
   "consumosProblematicos": {
@@ -65,7 +65,7 @@
         "descripcion": "No existe un único camino: puede incluir terapia, grupos de apoyo, tratamiento ambulatorio o internación, según cada caso."
       }
     ],
-    "consulta": "La consulta es confidencial. Envíanos WhatsApp al 3412005190, ahí te informamos el circuito para acceder a un tratamiento a través del Estado, Obra social o Privado"
+    "consulta": "La consulta es confidencial. Escribinos por WhatsApp al 341 200 5190 y te contamos cómo acceder a un tratamiento a través del Estado, de una obra social o de forma privada."
   },
   "familias": {
     "etiquetaIndice": "Para familiares",
@@ -92,7 +92,7 @@
     ],
     "cierreTitulo": "No tenés que hacerlo solo ni sola",
     "cierreParrafos": [
-      "Llamar al 0800-268-5640 APRECOD (PROV. DE STA FE)\nSEDRONAR 141 (alcance nacional) Cerca del 40% de las consultas a la línea las hacen familiares y amigos.",
+      "Llamar al 0800-268-5640 (APRECOD, provincia de Santa Fe) o a la Línea 141 (SEDRONAR, alcance nacional). Cerca del 40% de las consultas a la línea las hacen familiares y amigos.",
       "Cuidar tu propia salud y tus tiempos no es egoísmo: es parte de poder acompañar."
     ]
   },

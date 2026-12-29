@@ -1,5 +1,5 @@
 ---
-title: Deporte Terapia
+title: Deporte terapia
 slug: encuentro-deportivo
 type: evento
 date: 2026-11-14
@@ -19,10 +19,10 @@ gallery:
   - ../../assets/actividades/1000459185-70b6b2aa9f9ececdf0d903f3b84e74dd-8-1-2024-4-37-44-p-m.jpg
 published: true
 ---
-En Regenesis incorporamos el deporte y la actividad física como herramientas terapéuticas fundamentales dentro del proceso de recuperación de las adicciones.
+En Regénesis incorporamos el deporte y la actividad física como herramientas terapéuticas fundamentales dentro del proceso de recuperación de las adicciones.
 
 A través de actividades deportivas, recreativas y grupales, promovemos el bienestar físico, mental, emocional y social, favoreciendo la adquisición de hábitos saludables, la autoestima, la disciplina, el manejo de las emociones y el trabajo en equipo.
 
 Desde las neurociencias, la actividad física contribuye a la regulación de neurotransmisores como la dopamina y la serotonina, favoreciendo el bienestar emocional y acompañando los procesos de neuroplasticidad y recuperación.
 
-La deporterapia permite redescubrir el disfrute sin consumo de sustancias, fortalecer los vínculos interpersonales, desarrollar la tolerancia a la frustración y construir nuevas formas de afrontar las dificultades cotidianas.
+La deporteterapia permite redescubrir el disfrute sin consumo de sustancias, fortalecer los vínculos interpersonales, desarrollar la tolerancia a la frustración y construir nuevas formas de afrontar las dificultades cotidianas.
